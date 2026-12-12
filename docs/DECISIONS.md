@@ -9368,3 +9368,13 @@ to write; it backs up `config.json`, refuses anything but paper execution and is
 
 The logic check used the copy of the config in the research container. The bot's own paper rules apply as they stand on
 its machine; the dry run there shows the exact entries that change.
+
+**All-timeframe check, the same day.** Both scanners on the seven markets at 5m, 15m, 1h and 4h, on Delta's newest
+3,000 candles each (`data/reports/willy-trend-alltf-sweep.jsonl`): no script error (longest run 4.4 s, StealthTrail),
+no gap or duplicate in the candles, 672 of 672 prefix cuts agree (no lookahead on any timeframe), no trade lost more
+than its stop, and the four same-bar entry-and-exit trades sit on bars that really reached the target.
+- On 5m almost every signal is refused by the cost rule (Pulse 366 of 415, StealthTrail 597 of 712: the stops are
+  too close for the fees), and what is left loses (−15.5R and −6.3R). 5m stays watch-only.
+- Pulse sent 13 entries on BNB and ADA 5m with stop = targets = entry: those books print runs of zero-range candles, so
+  its median range is zero. The engine treats such a stop as invalid, substitutes its own ATR stop, and the cost rule
+  then refuses the trade; none was taken. No code change.
