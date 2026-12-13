@@ -113,7 +113,7 @@ export const monitor: TradeMonitorView = {
     worstOpenR: null,
   })),
 }
-const fixtures: Record<string, unknown> = {
+export const fixtures: Record<string, unknown> = {
   '/auth/status': { configured: true, canSetup: false },
   '/auth/me': {
     user: { id: 1, username: 'test-admin', displayName: 'Test', role: 'admin', roleLabel: 'Administrator' },

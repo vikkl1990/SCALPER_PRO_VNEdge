@@ -9378,3 +9378,25 @@ than its stop, and the four same-bar entry-and-exit trades sit on bars that real
 - Pulse sent 13 entries on BNB and ADA 5m with stop = targets = entry: those books print runs of zero-range candles, so
   its median range is zero. The engine treats such a stop as invalid, substitutes its own ATR stop, and the cost rule
   then refuses the trade; none was taken. No code change.
+
+## 366. The chart draws the account's own scanners and says where they signal (13 December 2026)
+
+Reported: "no signals are fired". On the research container's copy of the bot (paper, the same scanners, Delta's live
+feed) the scanners were firing: the first two 5m closes after start recorded six entry signals. Five were refused by
+the cost rule ("stop too tight for fees"); one opened a paper trade (EVAAUSD long, Breakout Retest Signals, 03:35 UTC).
+All six were in the signals table and on the Signals page. The chart was the gap.
+It opened on BTCUSD 15m with no script overlaid ("none selected"), and no account scanner runs on 15m: the account
+scans 5m (four scanners), 1h (two) and 4h (Pulse Trend Radar, StealthTrail ML Pro, BOS). The bot-decisions panel then
+said "No signals for this symbol" while the scanners were signalling on other cells.
+
+Changes, dashboard only; the scanner engine still decides every signal:
+- The cell rule (explicit pairs, else the scanner's symbols × timeframes; an explicit empty list is no allocation)
+  moved to `shared/scannerAllocation.ts`; the server's `scanners/allocation.ts` re-exports it, so the chart and the
+  engine read the same cells.
+- Overlay scripts follow the account by default: the enabled scanners that run on the shown market and timeframe (or
+  frames) are drawn without a pick. A pick in the chips is kept; "Account scripts" goes back to following the account.
+- When no account scanner runs on the shown cell, a note says so and lists the timeframes the account does scan on that
+  market, with its scanners, and a button to switch to each.
+- When the shown cell has no recorded decision, the panel also lists the latest account signals on every market in the
+  last 24 hours.
+- Test: `dashboard/e2e/chartAccountScripts.spec.ts`.
