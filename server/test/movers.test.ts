@@ -74,11 +74,15 @@ test('coalescing never backdates prices or loses history under frequent samples'
 test('an older refresh completing last cannot overwrite newer market data', async t => {
  const {App}=await import('../src/app.ts');let at=T0; t.mock.method(Date,'now',()=>at);
  const replies:Array<(v:any)=>void>=[];
- const app:any={rest:{tickers:()=>new Promise(r=>replies.push(r)),products:async()=>[]},marketCache:null,movers:new MoverStore()};
- const older=App.prototype.markets.call(app);at+=1000;const newer=App.prototype.markets.call(app);
- replies[1]([{symbol:'BTCUSD',mark_price:'110'}]);await newer;
- replies[0]([{symbol:'BTCUSD',mark_price:'80'}]);const result=await older;
- assert.equal(result[0].markPrice,110);assert.equal(app.marketCache.at,T0+1000);
+ const app:any=Object.assign(Object.create(App.prototype),{rest:{tickers:()=>new Promise(r=>replies.push(r)),products:async()=>[]},marketCache:null,marketRefresh:null,movers:new MoverStore()});
+ // concurrent page reads share one ticker sweep
+ const a=app.markets(),b=app.markets();assert.equal(replies.length,1);
+ replies[0]([{symbol:'BTCUSD',mark_price:'100'}]);assert.equal((await a)[0].markPrice,100);assert.equal(await b,await a);
+ // two sweeps that overlap (a timer and a forced refresh): the older one finishing last keeps the newer data
+ at+=60_000;const older=app.refreshMarkets();at+=1000;const newer=app.refreshMarkets();
+ replies[2]([{symbol:'BTCUSD',mark_price:'110'}]);await newer;
+ replies[1]([{symbol:'BTCUSD',mark_price:'80'}]);const result=await older;
+ assert.equal(result[0].markPrice,110);assert.equal(app.marketCache.at,T0+61_000);
 });
 test('API supplies every window candidate instead of truncating by the largest other-window move', async () => {
  const {App}=await import('../src/app.ts');let supplied=0;

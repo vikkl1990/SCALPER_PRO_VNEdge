@@ -9400,3 +9400,36 @@ Changes, dashboard only; the scanner engine still decides every signal:
 - When the shown cell has no recorded decision, the panel also lists the latest account signals on every market in the
   last 24 hours.
 - Test: `dashboard/e2e/chartAccountScripts.spec.ts`.
+
+## 367. Every Willy trade-signal scanner on the paper account at 4h; the 5m fleet stays on 5m (13 December 2026)
+
+**The 5m fleet on other timeframes.** The four scanners the account runs on 5m (ATR Trailing Stop with EMA Trend
+Filter, Breakout Retest Signals, RSI Volume Ladder, Trend Pulse), on their 21 markets, the account's live rules
+(`POLICY_SET=live`), Delta's newest 3,000 candles at each timeframe (`data/reports/fleet5m-compare-{5m,15m,1h,4h}.jsonl`):
+
+| tf | trades | total R | cells positive | decision 363 pass |
+|---|---|---|---|---|
+| 5m (about 10 days) | 558 | +10.6 | 2 of 4 | none |
+| 15m | 1,322 | −104.7 | 0 of 4 | none |
+| 1h | 680 | −94.7 | 0 of 4 | none |
+| 4h | 794 | −62.6 | 0 of 4 | none |
+
+None of the four earns at any timeframe, and every higher timeframe is worse than 5m. Moving them up is not an
+improvement; they stay on 5m as they are. (The windows differ in length, so the totals are compared per timeframe, not
+added.)
+
+**All Willy scanners on paper.** The operator asked for every Willy scanner in action on the paper account, not in the
+shadow book ("no paper shadow all goes to paper"). `ops/enable-willy-all-paper.ts` puts decision 363's 36 trade-setup
+and signal-only scripts, less Wyckoff Range Engine (quarantined for memory), on the seven markets at 4h with reader 4:
+35 scanners, 245 cells, 33 of them newly enabled. The other Willy publications draw dashboards, profiles or calculators
+and raise no trade signal. Paper only, backed up, idempotent; nothing else in the config changes. Test:
+`server/test/willyAllPaper.test.ts`.
+
+This runs against decision 363's evidence: only Pulse Trend Radar and StealthTrail ML Pro passed, and the 4h pool of
+the others was negative out of sample. It is a forward test on paper. The account's position caps (8 open, 2 a market)
+still apply, so the 35 compete for the same slots as the proven pair; first signal in wins.
+
+**Fix: the fleet cap blocked switching scanners off.** `ConfigStore.setScanner` refused any save while the enabled
+fleet was above `incubator.promote.maxFleet`, even one that removed cells. A config written by an ops script (133 cells
+against a cap of 20 here) could then not turn a scanner off from the dashboard. Only a save that adds cells beyond the
+cap is refused now. Test: decision 79's test in `server/src/incubator/incubator.test.ts`.

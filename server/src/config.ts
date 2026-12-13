@@ -1210,9 +1210,12 @@ export class ConfigStore {
     if (next.timeframes && next.timeframes.length === 0) next.timeframes = null;
     // the fleet cap (decision 79): no single save may put more live cells on the box than incubator.promote.maxFleet allows
     const cellsOf = (v: ScannerConfig) => scannerPairs(v,this.cfg.timeframes).length;
-    const cells = Object.entries({ ...this.cfg.scanners, [id]: next }).filter(([, v]) => v.enabled && !v.hidden).reduce((n, [, v]) => n + cellsOf(v), 0);
+    const fleet = (scanners: Record<string, ScannerConfig>) => Object.values(scanners).filter(v => v.enabled && !v.hidden).reduce((n, v) => n + cellsOf(v), 0);
+    const cells = fleet({ ...this.cfg.scanners, [id]: next });
     const cap = this.cfg.incubator?.promote?.maxFleet ?? 20;
-    if (this.cfg.incubator?.promote?.countLimitsEnabled !== false && cells > cap) throw Object.assign(new Error(`refused: the live fleet would have ${cells} cells, above incubator.promote.maxFleet (${cap}); raise the limit deliberately or add fewer pairs`), { status: 400 });
+    // decision 367: a fleet already over the cap (written by an ops script, or a lowered cap) must still shrink;
+    // only a save that adds cells beyond the cap is refused
+    if (this.cfg.incubator?.promote?.countLimitsEnabled !== false && cells > cap && cells > fleet(this.cfg.scanners)) throw Object.assign(new Error(`refused: the live fleet would have ${cells} cells, above incubator.promote.maxFleet (${cap}); raise the limit deliberately or add fewer pairs`), { status: 400 });
     const cfg = { ...this.cfg, scanners: { ...this.cfg.scanners, [id]: next } };
     this.save(cfg);
     this.cfg = cfg;

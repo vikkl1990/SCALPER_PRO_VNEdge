@@ -313,6 +313,14 @@ test('decision 79: an enabled scanner without pairs is not in the fleet, and a s
   store.update({incubator:{...store.get().incubator,promote:{...store.get().incubator.promote,countLimitsEnabled:false}}});
   store.setScanner('b',{enabled:true,pairs:[{symbol:'SOLUSD',tf:'1h'},{symbol:'XRPUSD',tf:'1h'}]});
   assert.equal(livePairs(store.get()).length,4,'disabled allocation quotas do not block the config save');
+  // decision 367: a fleet over the cap can still shrink; growing it further is refused
+  store.update({incubator:{...store.get().incubator,promote:{...store.get().incubator.promote,countLimitsEnabled:true,maxFleet:1}}});
+  store.setScanner('b',{pairs:[{symbol:'SOLUSD',tf:'1h'}]});
+  assert.equal(livePairs(store.get()).length,3,'a fleet above the cap can shrink while still above it');
+  store.setScanner('b',{enabled:false});
+  assert.equal(livePairs(store.get()).length,2,'switching a scanner off is never refused by the cap');
+  assert.throws(()=>store.setScanner('b',{enabled:true}),/above incubator.promote.maxFleet \(1\)/);
+  assert.equal(livePairs(store.get()).length,2,'growing past the cap is still refused');
 });
 
 test('decision 88: the screen judges the pass on the training part and demands a positive holdout it never looked at', () => {
