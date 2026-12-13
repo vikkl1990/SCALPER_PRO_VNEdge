@@ -9400,6 +9400,9 @@ Changes, dashboard only; the scanner engine still decides every signal:
 - When the shown cell has no recorded decision, the panel also lists the latest account signals on every market in the
   last 24 hours.
 - Test: `dashboard/e2e/chartAccountScripts.spec.ts`.
+- Amended with decision 367: with 36 account scanners on the majors at 4h, drawing them all made the chart unreadable
+  and ran 36 Pine scripts in the tab. Past six scanners on the shown cell the chart draws none until a pick, and says
+  how many run there.
 
 ## 367. Every Willy trade-signal scanner on the paper account at 4h; the 5m fleet stays on 5m (13 December 2026)
 

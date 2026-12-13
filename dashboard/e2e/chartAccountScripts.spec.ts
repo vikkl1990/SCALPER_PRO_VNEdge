@@ -34,11 +34,17 @@ test('the chart follows the account scanners and points to where they signal', a
           },
           'scanner-1': { enabled: true, symbols: ['ETHUSD'], timeframes: ['5m'] },
           'scanner-2': { enabled: true, symbols: ['ETHUSD'], timeframes: ['15m'], pairs: [] },
+          ...Object.fromEntries(
+            [3, 4, 5, 6, 7, 8, 9].map((i) => [
+              `scanner-${i}`,
+              { enabled: true, pairs: [{ symbol: 'ETHUSD', tf: '1h' }] },
+            ]),
+          ),
         },
       },
     }),
   )
-  await page.route('**/api/scanners?view=lite', (r) => r.fulfill({ json: scanners.slice(0, 3) }))
+  await page.route('**/api/scanners?view=lite', (r) => r.fulfill({ json: scanners.slice(0, 10) }))
   await page.route('**/api/scanners/*/source', (r) =>
     r.fulfill({
       json: {
@@ -58,7 +64,7 @@ test('the chart follows the account scanners and points to where they signal', a
   const note = page.getByRole('note').filter({ hasText: 'No account scanner runs on ETHUSD 15m' })
   await expect(note).toBeVisible()
   await expect(note.getByTestId('account-frames')).toHaveText(
-    'The bot only signals on the cells its scanners run on. On ETHUSD: 5m (Scanner 001); 4h (Scanner 000).',
+    'The bot only signals on the cells its scanners run on. On ETHUSD: 5m (Scanner 001); 1h (Scanner 003, Scanner 004, Scanner 005, Scanner 006, Scanner 007, Scanner 008, Scanner 009); 4h (Scanner 000).',
   )
   const overlay = page.getByRole('group', { name: 'Overlay scripts' })
   await expect(overlay.locator('[aria-pressed="true"]')).toHaveCount(0)
@@ -79,5 +85,11 @@ test('the chart follows the account scanners and points to where they signal', a
   await expect(overlay.locator('[aria-pressed="true"]')).toHaveCount(2)
   await page.getByRole('button', { name: 'Account scripts' }).click()
   await expect(overlay.locator('[aria-pressed="true"]')).toHaveCount(1)
+  // seven scanners on one cell: nothing is drawn until a pick, and the chart says why
+  await page.getByLabel('Timeframe', { exact: true }).selectOption('1h')
+  await expect(page.getByTestId('overlay-follows-account')).toHaveText(
+    '7 account scanners run here; pick the ones to draw',
+  )
+  await expect(overlay.locator('[aria-pressed="true"]')).toHaveCount(0)
   expect(writes).toEqual([])
 })

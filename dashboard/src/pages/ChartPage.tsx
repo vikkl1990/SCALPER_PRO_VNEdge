@@ -143,7 +143,13 @@ export function ChartPage() {
     () => accountFramesFor(enabledScanners, config.data, symbol, DELTA_TIMEFRAMES),
     [enabledScanners, config.data, symbol],
   )
-  const picked = useMemo(() => selected ?? accountScanners.map((s) => s.name), [selected, accountScanners])
+  // each overlay is a Pine run in this tab: past a handful the chart is unreadable and slow, so a crowded
+  // cell asks for a pick instead of drawing every scanner on it
+  const followCap = 6
+  const picked = useMemo(
+    () => selected ?? (accountScanners.length <= followCap ? accountScanners.map((s) => s.name) : []),
+    [selected, accountScanners],
+  )
 
   // the open position on this market: its levels are drawn as an overlay, and the scanner that
   // opened it is selected automatically, so the chart shows the indicator that made the decision
@@ -628,7 +634,11 @@ export function ChartPage() {
           />
           {selected === null ? (
             <span className="muted small" data-testid="overlay-follows-account">
-              {accountScanners.length ? 'the account’s scanners on this chart' : ''}
+              {accountScanners.length > followCap
+                ? `${accountScanners.length} account scanners run here; pick the ones to draw`
+                : accountScanners.length
+                  ? 'the account’s scanners on this chart'
+                  : ''}
             </span>
           ) : (
             <button
