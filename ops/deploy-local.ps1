@@ -19,13 +19,16 @@ $log = Join-Path $Root 'data\logs\deploy.log'
 function Say([string]$msg) { Write-Host $msg; Add-Content -Path $log -Value ("{0}  {1}" -f (Get-Date -Format o), $msg) -Encoding utf8 }
 function Run([string]$what, [scriptblock]$cmd) {
   Say "-- $what"
+  # git and npm write progress to stderr; only the exit code decides success
+  $ErrorActionPreference = 'Continue'
+  $global:LASTEXITCODE = 0
   & $cmd
   if ($LASTEXITCODE -ne 0) { throw "$what failed (exit $LASTEXITCODE)" }
 }
 function Listening { Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue }
 
 # 0. checks before anything stops
-$branch = (git rev-parse --abbrev-ref HEAD).Trim()
+$branch = (git rev-parse --abbrev-ref HEAD 2>$null).Trim()
 if ($branch -ne 'Local-PC') { throw "this checkout is on '$branch', not Local-PC; switch first (git checkout Local-PC)" }
 $dirty = git status --porcelain --untracked-files=no
 if ($dirty) { throw "uncommitted changes in tracked files; commit or stash them first:`n$dirty" }
@@ -48,7 +51,8 @@ $started = $false
 try {
   # 2. code, packages, dashboard
   Run 'pull Local-PC' { git pull --ff-only origin Local-PC }
-  Run 'install packages' { npm install --no-audit --no-fund }
+  # exactly the lock file: npm install could rewrite it and leave the checkout dirty for the next deploy
+  Run 'install packages' { npm ci --no-audit --no-fund }
   Run 'build dashboard' { npm run build }
 
   # 3. scanners (paper only; the script refuses anything else)

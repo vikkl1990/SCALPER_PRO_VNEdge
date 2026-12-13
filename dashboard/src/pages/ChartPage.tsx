@@ -266,7 +266,10 @@ export function ChartPage() {
   })
   // when this market has nothing, the latest account signals anywhere: "no signals" on one cell
   // must not read as "the scanners are silent"
-  const recentAnywhere = useSignals({ since: now - 86_400_000, limit: 20 })
+  const recentAnywhere = useSignals(
+    { since: now - 86_400_000, limit: 20 },
+    { enabled: signals.data?.length === 0 },
+  )
   const positionSignals = useSignals({ positionId: position?.id ?? -1, kind: 'entry', limit: 1 })
   // the model's score for the entry that opened this position, when the model had an opinion at all
   const entrySignal = useMemo(

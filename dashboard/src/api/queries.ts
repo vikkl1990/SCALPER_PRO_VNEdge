@@ -212,13 +212,14 @@ export const useScannerOverlay = (id: string | undefined, symbol: string, tf: st
     enabled: !!id && enabled,
     retry: 0,
   })
-export const useSignals = (q: SignalQuery = {}) =>
+export const useSignals = (q: SignalQuery = {}, opts: { enabled?: boolean } = {}) =>
   useQuery({
     queryKey: qk.signals(q),
     queryFn: () => api.signals(q),
     staleTime: LIVE_STALE,
     refetchInterval: REFRESH.slow,
     retry: 1,
+    enabled: opts.enabled ?? true,
   })
 export const usePositions = () =>
   useQuery({
