@@ -39,11 +39,21 @@
   border-radius: 5px;
   min-width: 2px;
 }
-.trading .tone-bg-gain { background: var(--gain); }
-.trading .tone-bg-loss { background: var(--loss); }
-.trading .tone-bg-warn { background: var(--warn); }
-.trading .tone-bg-accent { background: var(--accent-2); }
-.trading .tone-bg-muted { background: var(--muted-2); }
+.trading .tone-bg-gain {
+  background: var(--gain);
+}
+.trading .tone-bg-loss {
+  background: var(--loss);
+}
+.trading .tone-bg-warn {
+  background: var(--warn);
+}
+.trading .tone-bg-accent {
+  background: var(--accent-2);
+}
+.trading .tone-bg-muted {
+  background: var(--muted-2);
+}
 .trading .funnel-n,
 .trading .funnel-pct {
   text-align: right;
@@ -87,12 +97,51 @@
 }
 
 /* edge watch (decision 336) */
-.edge-watch { display: flex; flex-direction: column; }
-.edge-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-.edge-table th, .edge-table td { padding: 7px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: nowrap; }
-.edge-table th { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-2); font-weight: 600; }
-.edge-table .num { text-align: right; }
-.edge-table td:first-child { text-transform: capitalize; }
-.edge-foot { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
-.edge-foot b { color: var(--text); font-weight: 600; }
-@media (max-width: 720px) { .edge-table th:nth-child(5), .edge-table td:nth-child(5) { display: none; } }
+.edge-watch {
+  display: flex;
+  flex-direction: column;
+}
+.edge-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.edge-table th,
+.edge-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+.edge-table th {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  font-weight: 600;
+}
+.edge-table .num {
+  text-align: right;
+}
+.edge-table td:first-child {
+  text-transform: capitalize;
+}
+.edge-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.edge-foot b {
+  color: var(--text);
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .edge-table th:nth-child(5),
+  .edge-table td:nth-child(5) {
+    display: none;
+  }
+}

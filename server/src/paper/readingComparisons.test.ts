@@ -6,7 +6,7 @@ import {DEFAULT_CONFIG,validateConfig} from '../config.ts';
 import {PaperEngine} from './engine.ts';
 import {PlanComparisons,type ComparisonScan} from './planComparisons.ts';
 import {planSnapshot,planScannerId} from './executionPlans.ts';
-import {READER_COMPARISONS,ACTIVE_READER_COMPARISONS,enableReaderComparisons} from '../../../ops/enable-reader-comparisons.ts';
+import {READER_COMPARISONS,ACTIVE_READER_COMPARISONS,enableReaderComparisons} from '../../../ops/config/enable-reader-comparisons.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
 const T=1_800_000_000_000,H=900000;
 function setup(t:any,family='impulse'){

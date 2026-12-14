@@ -226,7 +226,7 @@ Honest separation, after the lab bug in decision 27 forced a re-audit (decision 
 
 ## Deploying (decision 80)
 
-`ops/deploy.sh` is the one way: it runs the server suite and the dashboard lint and build locally, pushes
+`ops/deploy/deploy.sh` is the one way: it runs the server suite and the dashboard lint and build locally, pushes
 main, pulls on the VM, builds the dashboard and restarts the service. It refuses when the service
 restarted within the last six hours, because every restart re-warms the fleet and costs minutes of
 closes; batch changes, or pass `--force` for an incident. The Overview's "System, last 24 h" panel

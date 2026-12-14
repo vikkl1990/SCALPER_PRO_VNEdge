@@ -38,7 +38,7 @@ test('database, WAL and snapshots are private even outside the service',t=>{
 
 test('service wrapper appends without losing logs and creates private files',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vn-service-log-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-  const script=path.join(root,'ops/service-entrypoint.sh'),env={...process.env,VNEDGE_DATA_DIR:dir};
+  const script=path.join(root,'ops/deploy/service-entrypoint.sh'),env={...process.env,VNEDGE_DATA_DIR:dir};
   const run=()=>spawnSync('bash',[script,'vnedge','bash','-c','printf "out\\n"; printf "err\\n" >&2; umask'],{env,encoding:'utf8'});
   assert.equal(run().status,0);assert.equal(run().status,0);
   const out=path.join(dir,'logs/vnedge.out'),err=path.join(dir,'logs/vnedge.err');
@@ -51,6 +51,6 @@ test('service wrapper refuses a symlinked log instead of writing its target',t=>
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vn-service-link-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   fs.mkdirSync(path.join(dir,'logs'));const target=path.join(dir,'outside');fs.writeFileSync(target,'unchanged');
   fs.symlinkSync(target,path.join(dir,'logs/vnedge.out'));
-  const run=spawnSync('bash',[path.join(root,'ops/service-entrypoint.sh'),'vnedge','bash','-c','echo changed'],{env:{...process.env,VNEDGE_DATA_DIR:dir},encoding:'utf8'});
+  const run=spawnSync('bash',[path.join(root,'ops/deploy/service-entrypoint.sh'),'vnedge','bash','-c','echo changed'],{env:{...process.env,VNEDGE_DATA_DIR:dir},encoding:'utf8'});
   assert.notEqual(run.status,0);assert.equal(fs.readFileSync(target,'utf8'),'unchanged');
 });

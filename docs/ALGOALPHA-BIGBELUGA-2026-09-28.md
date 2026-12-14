@@ -76,7 +76,7 @@ as incubator candidates and are **in the shadow book** as of 04:12 UTC, trading 
 and 1h cohorts. The cohort gate decides in weeks; nothing was promoted on this survey. To make
 room, the 162 candidates screened under the old single-run rule were set aside for the daily
 screen to re-judge in halves, and the shadow book grew to 150 slots (4h pairs cost almost nothing
-to run). Rows: `data/reports/2026-09-28-algoalpha-bigbeluga-survey.tsv`, candidates in
+to run). Rows: `research/reports/2026-09-28-algoalpha-bigbeluga-survey.tsv`, candidates in
 `…-candidates.json`.
 
 ## Next for these authors

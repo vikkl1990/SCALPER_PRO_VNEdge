@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {DEFAULT_CONFIG} from '../config.ts';
 import {turnoverAlignment} from './turnoverAlignment.ts';
-import {alignResearchTurnover} from '../../../ops/align-research-turnover.ts';
+import {alignResearchTurnover} from '../../../ops/research/align-research-turnover.ts';
 import {makeTradePolicy} from '../paper/tradePolicy.ts';
 
 const config=()=>{

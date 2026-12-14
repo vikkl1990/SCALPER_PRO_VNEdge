@@ -33,7 +33,9 @@ export function MarketCanvas({
   livePrice?: number | null
 }) {
   const [hover, setHover] = useState<number | null>(null)
-  const data = bars.filter((b) => [b.open, b.high, b.low, b.close, b.time].every(Number.isFinite)).slice(-candles)
+  const data = bars
+    .filter((b) => [b.open, b.high, b.low, b.close, b.time].every(Number.isFinite))
+    .slice(-candles)
   if (!data.length)
     return <div className="terminal-empty">No candles available for this market and timeframe.</div>
   const width = 900,

@@ -2,7 +2,7 @@
 
 The author has **43 published scripts**; all 43 are in the library (`scripts/manifest.json` carries
 44 entries: one is a duplicate variant of AMD Po3). Nothing new since Reaction Level Matrix (24 Sep).
-Profiled with `npm run profile` on ETHUSD 15m/1h/4h (`data/reports/2026-09-27-profile-willy.tsv`).
+Profiled with `npm run profile` on ETHUSD 15m/1h/4h (`research/reports/2026-09-27-profile-willy.tsv`).
 
 Every script is a Pine `indicator()` — none is a `strategy()`. The segregation that matters is what
 each one produces in **our** runtime, which is often not what its description promises.

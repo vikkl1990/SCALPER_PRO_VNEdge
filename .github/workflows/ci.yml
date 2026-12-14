@@ -31,7 +31,7 @@ jobs:
       - name: Type-check server
         run: npx tsc --noEmit -p server/tsconfig.json
       - name: Validate author-review receipts
-        run: python3 ops/test_author_review_records.py
+        run: python3 ops/checks/test_author_review_records.py
       - name: Server unit + integration tests
         working-directory: server
         env:
@@ -81,8 +81,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate launchd plist template
-        run: sed -e 's#__ROOT__#/tmp/vnedge#g' -e 's#__NODE_DIR__#/usr/local/bin#g' -e 's#__HOME__#/tmp#g' ops/launchd/com.vnedge.server.plist > /tmp/t.plist && plutil -lint /tmp/t.plist
+        run: sed -e 's#__ROOT__#/tmp/vnedge#g' -e 's#__NODE_DIR__#/usr/local/bin#g' -e 's#__HOME__#/tmp#g' ops/deploy/launchd/com.vnedge.server.plist > /tmp/t.plist && plutil -lint /tmp/t.plist
       - name: Shell syntax
-        run: zsh -n ops/install-launchd.sh && zsh -n ops/uninstall-launchd.sh && node -e "require('./ops/pm2.config.cjs')"
+        run: zsh -n ops/deploy/install-launchd.sh && zsh -n ops/deploy/uninstall-launchd.sh && node -e "require('./ops/deploy/pm2.config.cjs')"
       - name: VM maintenance scripts
-        run: bash -n ops/service-entrypoint.sh && python3 ops/test_private_data.py
+        run: bash -n ops/deploy/service-entrypoint.sh && python3 ops/checks/test_private_data.py

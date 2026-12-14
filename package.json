@@ -15,8 +15,8 @@
     "test": "npm test --workspace=server",
     "backtest": "npm run backtest --workspace=server",
     "verdict": "npm run verdict --workspace=server",
-    "research:execution-evidence": "node --no-warnings=ExperimentalWarning ops/export-execution-evidence.ts",
-    "research:contract-review": "node --no-warnings=ExperimentalWarning ops/build-execution-contract-review.ts"
+    "research:execution-evidence": "node --no-warnings=ExperimentalWarning ops/research/export-execution-evidence.ts",
+    "research:contract-review": "node --no-warnings=ExperimentalWarning ops/research/build-execution-contract-review.ts"
   },
   "engines": {
     "node": ">=22.18"

@@ -15,7 +15,7 @@ The check makes signed GET requests to wallet balances and margined positions on
 
 ## Related fixes in this release
 
-Following the [Delta support study](research/delta-support-study-2026-11-07.md), maintenance completion now invalidates old product status and requests a fresh catalogue immediately. In-flight results from before recovery cannot reopen entry admission. Fee history preserves a whitelist of numeric credit/commission metadata, with missing values kept unknown; it does not automatically subtract promotional credits from trading costs.
+Following the [Delta support study](../research/studies/delta-support-study-2026-11-07.md), maintenance completion now invalidates old product status and requests a fresh catalogue immediately. In-flight results from before recovery cannot reopen entry admission. Fee history preserves a whitelist of numeric credit/commission metadata, with missing values kept unknown; it does not automatically subtract promotional credits from trading costs.
 
 ## Validation — 7 November 2026
 

@@ -37,11 +37,11 @@ flowchart TD
   T --> S
 ```
 
-1. **Bootstrap.** [index.ts](/Users/scorpion/Desktop/Vela_VNEdge/server/src/index.ts:10) constructs `App` and `ApiServer`, opens the HTTP listener, then starts the app. `App` directly constructs configuration, SQLite, candle storage, Pine workers, two paper books, ML, scanners, incubator, risk, execution, and operations. Constructors already install listeners and some timers.
-2. **Market data.** [CandleStore](/Users/scorpion/Desktop/Vela_VNEdge/server/src/data/candleStore.ts:120) backfills and subscribes series, merges updates, and emits forming/closed bars. The closed-bar watermark is in memory. Reconnect and gap repair announce the latest unannounced closed bar. Quotes, tape, marks, and funding also reach the paper books through [realtime wiring](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/wiring.ts:18).
-3. **Strategy evaluation.** [ScannerEngine.runOnce](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:361) snapshots bars, executes the Pine source in a worker, derives events from alerts/shapes/labels/plots, persists backtests, and applies live events. A live run evaluates a history window again; `tailBars` limits returned events, not the Pine calculation itself.
-4. **Decision and accounting.** [handleLiveEvent](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:466) inserts a deduplicated signal, calculates ML features, applies entry gates, and calls `PaperEngine`. The paper engine sizes against its account, persists simulated fills, and synchronously emits order/position/trade events. Risk and ML consume this paper state.
-5. **Exchange execution.** [ExchangeExecutor](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:82) subscribes to paper events, serializes work onto a promise queue, writes an order intent, sends it, confirms it, and restates paper prices/quantities. Periodic sweeps adopt some external fills; reconciliation primarily reports drift.
+1. **Bootstrap.** [index.ts](../server/src/index.ts:10) constructs `App` and `ApiServer`, opens the HTTP listener, then starts the app. `App` directly constructs configuration, SQLite, candle storage, Pine workers, two paper books, ML, scanners, incubator, risk, execution, and operations. Constructors already install listeners and some timers.
+2. **Market data.** [CandleStore](../server/src/data/candleStore.ts:120) backfills and subscribes series, merges updates, and emits forming/closed bars. The closed-bar watermark is in memory. Reconnect and gap repair announce the latest unannounced closed bar. Quotes, tape, marks, and funding also reach the paper books through [realtime wiring](../server/src/execution/wiring.ts:18).
+3. **Strategy evaluation.** [ScannerEngine.runOnce](../server/src/scanners/engine.ts:361) snapshots bars, executes the Pine source in a worker, derives events from alerts/shapes/labels/plots, persists backtests, and applies live events. A live run evaluates a history window again; `tailBars` limits returned events, not the Pine calculation itself.
+4. **Decision and accounting.** [handleLiveEvent](../server/src/scanners/engine.ts:466) inserts a deduplicated signal, calculates ML features, applies entry gates, and calls `PaperEngine`. The paper engine sizes against its account, persists simulated fills, and synchronously emits order/position/trade events. Risk and ML consume this paper state.
+5. **Exchange execution.** [ExchangeExecutor](../server/src/execution/testnet.ts:82) subscribes to paper events, serializes work onto a promise queue, writes an order intent, sends it, confirms it, and restates paper prices/quantities. Periodic sweeps adopt some external fills; reconciliation primarily reports drift.
 6. **Research and promotion.** Warm backtests, walk-forward validation, ML training, the validation shadow ledger, and the incubator share the live process and database. Auto-tuning writes scanner configuration. Incubator approval writes both configuration and stage history.
 7. **Dashboard.** The HTTP server exposes REST snapshots and SSE updates. React Query holds dashboard state; SSE handlers update or invalidate caches. Server and browser contracts are independently declared.
 
@@ -49,7 +49,7 @@ flowchart TD
 
 **1. P1 — Simulated closure can remove protection from exposure that the exchange still holds.**
 
-Evidence: [paper close/persistence](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/engine.ts:728), [marketExit](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:208), [onPosition](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:240), [restateFill](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/engine.ts:534).
+Evidence: [paper close/persistence](../server/src/paper/engine.ts:728), [marketExit](../server/src/execution/testnet.ts:208), [onPosition](../server/src/execution/testnet.ts:240), [restateFill](../server/src/paper/engine.ts:534).
 
 `PaperEngine` marks a position closed and emits its exit order before exchange confirmation. If the exchange rejects the exit, `marketExit()` logs the discrepancy and returns. The next queued `closed` position event still calls `cancelBracket()`. Risk sees no open paper position, while the exchange may retain the entire exposure without its previous protection.
 
@@ -61,7 +61,7 @@ Partial discretionary fills have the same ownership problem: confirmation return
 
 **2. P1 — Changing execution mode changes the label but does not change the running transport.**
 
-Evidence: [executor creation](/Users/scorpion/Desktop/Vela_VNEdge/server/src/app.ts:126), [configuration refresh](/Users/scorpion/Desktop/Vela_VNEdge/server/src/app.ts:178), [dynamic mode getter](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:78), [factory](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:520).
+Evidence: [executor creation](../server/src/app.ts:126), [configuration refresh](../server/src/app.ts:178), [dynamic mode getter](../server/src/execution/testnet.ts:78), [factory](../server/src/execution/testnet.ts:520).
 
 The executor and transport are constructed once. Configuration updates refresh subscriptions/scanners but do not stop, replace, or drain the executor. Its reported `mode` reads current configuration; its writes use the original transport. Thus switching testnet to paper/dry-run can continue exchange writes, while switching paper to testnet leaves `executor === null`. Host selection and production opt-in are likewise resolved during construction.
 
@@ -71,7 +71,7 @@ The executor and transport are constructed once. Configuration updates refresh s
 
 **3. P1 — Reset and emergency flatten bypass a unified account lifecycle.**
 
-Evidence: [reset endpoint](/Users/scorpion/Desktop/Vela_VNEdge/server/src/api/server.ts:304), [PaperEngine.reset](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/engine.ts:581), [execution routes](/Users/scorpion/Desktop/Vela_VNEdge/server/src/risk/routes.ts:11), [exchange closeAll](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:485).
+Evidence: [reset endpoint](../server/src/api/server.ts:304), [PaperEngine.reset](../server/src/paper/engine.ts:581), [execution routes](../server/src/risk/routes.ts:11), [exchange closeAll](../server/src/execution/testnet.ts:485).
 
 The paper reset endpoint is available regardless of execution mode. Reset archives the paper rows and clears in-memory exposure without flattening the exchange or notifying the executor through position events. The exchange close-all endpoint has the opposite problem: it cancels brackets and sends market closes outside the executor queue, without first halting scanner admission, awaiting queued entries, or confirming that positions are flat. Its response can contain submitted/rejected orders in a field named `closed`.
 
@@ -81,7 +81,7 @@ The paper reset endpoint is available regardless of execution mode. Reset archiv
 
 **4. P1 — Signal, position, fill, and execution intent are not one recoverable transaction.**
 
-Evidence: [signal insertion and dedupe](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:467), [openAt](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/engine.ts:290), [applyFills](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/engine.ts:728), [asynchronous execution queue](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:102), [recovery of unmirrored positions](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:396).
+Evidence: [signal insertion and dedupe](../server/src/scanners/engine.ts:467), [openAt](../server/src/paper/engine.ts:290), [applyFills](../server/src/paper/engine.ts:728), [asynchronous execution queue](../server/src/execution/testnet.ts:102), [recovery of unmirrored positions](../server/src/execution/testnet.ts:396).
 
 A signal is committed before its decision; the open position and entry fill are separate writes; exchange intent is persisted only when the later queued callback runs. A crash can therefore leave a deduplicated signal with no completed action, an open position without an order, or a paper fill with no durable exchange intent. Recovery explicitly leaves positions without exchange history unmirrored rather than recovering an intended action.
 
@@ -91,7 +91,7 @@ A signal is committed before its decision; the open position and entry fill are 
 
 **5. P1 — The configuration model cannot represent the pairs that the tuner approves.**
 
-Evidence: [requiredSeries](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:137), [autoTune projection](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:245), [incubator livePairs](/Users/scorpion/Desktop/Vela_VNEdge/server/src/incubator/cycle.ts:24), [promotion](/Users/scorpion/Desktop/Vela_VNEdge/server/src/incubator/cycle.ts:188).
+Evidence: [requiredSeries](../server/src/scanners/engine.ts:137), [autoTune projection](../server/src/scanners/engine.ts:245), [incubator livePairs](../server/src/incubator/cycle.ts:24), [promotion](../server/src/incubator/cycle.ts:188).
 
 The tuner evaluates `(scanner, symbol, timeframe)` tuples but saves separate symbol and timeframe lists. Scheduling takes their Cartesian product. If BTC/15m and ETH/1h pass, BTC/1h and ETH/15m become enabled too—even when they explicitly failed.
 
@@ -103,7 +103,7 @@ Incubator bookkeeping repeats the identity mismatch: `livePairs()` assigns `cfg.
 
 **6. P1 — Live, warm-backtest, and walk-forward paths evaluate different strategy specifications.**
 
-Evidence: [live worker job](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:387), [warm-backtest invocation](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:413), [walk-forward job and extraction](/Users/scorpion/Desktop/Vela_VNEdge/server/src/validation/service.ts:152), [backtest input contract](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/backtest.ts:21), [live trend override](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:455).
+Evidence: [live worker job](../server/src/scanners/engine.ts:387), [warm-backtest invocation](../server/src/scanners/engine.ts:413), [walk-forward job and extraction](../server/src/validation/service.ts:152), [backtest input contract](../server/src/paper/backtest.ts:21), [live trend override](../server/src/scanners/engine.ts:455).
 
 Live jobs pass the scanner timezone and event-source selection. Walk-forward jobs omit timezone and extract events without `sc.sources`. The backtest engine supports `scannerExit` and scanner-specific `trendGate`, but the main warm-backtest invocation does not pass them. The walk-forward interface also lacks these scanner-specific inputs. Consequently, OOS results can select a different signal/exit system from the one actually trading.
 
@@ -113,7 +113,7 @@ Sharing `logic.ts` is valuable, but sharing arithmetic does not guarantee identi
 
 **7. P1 — Research artifacts and secondary market data lack sufficient identity.**
 
-Evidence: [backtest load](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:99), [warm cache shortcut](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:322), [walk-forward lookup](/Users/scorpion/Desktop/Vela_VNEdge/server/src/validation/service.ts:59), [worker secondary-data cache](/Users/scorpion/Desktop/Vela_VNEdge/server/src/pine/worker.ts:54).
+Evidence: [backtest load](../server/src/scanners/engine.ts:99), [warm cache shortcut](../server/src/scanners/engine.ts:322), [walk-forward lookup](../server/src/validation/service.ts:59), [worker secondary-data cache](../server/src/pine/worker.ts:54).
 
 Backtests and walk-forward results are keyed by scanner/symbol/timeframe and checked against a global simulation version. They are not tied to a source hash, input overrides, timezone, sources, fees, or exit settings. A source/config change can therefore retain an old OOS verdict. The warmed set and one-hour shortcut also do not encode that revision.
 
@@ -123,7 +123,7 @@ Secondary candle caching has a related defect: the worker cache key uses symbol/
 
 **8. P1 — Heavy research still blocks the thread responsible for live trading.**
 
-Evidence: [ML train](/Users/scorpion/Desktop/Vela_VNEdge/server/src/ml/service.ts:101), [gradient training](/Users/scorpion/Desktop/Vela_VNEdge/server/src/ml/model.ts:79), [quadratic AUC](/Users/scorpion/Desktop/Vela_VNEdge/server/src/ml/model.ts:125), [walk-forward execution](/Users/scorpion/Desktop/Vela_VNEdge/server/src/validation/service.ts:165), [warm replay](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:413).
+Evidence: [ML train](../server/src/ml/service.ts:101), [gradient training](../server/src/ml/model.ts:79), [quadratic AUC](../server/src/ml/model.ts:125), [walk-forward execution](../server/src/validation/service.ts:165), [warm replay](../server/src/scanners/engine.ts:413).
 
 Pine evaluation is isolated, but ML training and trade replay run synchronously in the server process. ML training loads up to 100,000 samples, performs global and per-scanner optimization, and calculates AUC using every positive/negative pair. These computations block feed processing, order confirmations, risk timers, API responses, and worker-result handling. Worker queue priority cannot protect against work outside the pool. Synchronous database work and JSON serialization add contention.
 
@@ -133,7 +133,7 @@ This is a structural latency risk; this review did not benchmark worst-case even
 
 **9. P2 — Backpressure discards trading events without distinguishing entries from exits.**
 
-Evidence: [queue skip](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:349), [deferred coalescing](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:361), [age filter and latest-bar extraction](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/engine.ts:424).
+Evidence: [queue skip](../server/src/scanners/engine.ts:349), [deferred coalescing](../server/src/scanners/engine.ts:361), [age filter and latest-bar extraction](../server/src/scanners/engine.ts:424).
 
 At more than 500 queued live jobs the entire bar is skipped. A busy tuple retains only one deferred request, and the next run extracts events only from its newest closed bar. If multiple bars pass, intermediate script exits are lost. The signal-age gate returns before processing exits as well as entries. Existing price-level stops may still operate, but they do not replace a lost discretionary script exit.
 
@@ -141,7 +141,7 @@ At more than 500 queued live jobs the entire bar is skipped. A busy tuple retain
 
 **10. P1 — Shutdown drains Pine jobs, not the full trading lifecycle.**
 
-Evidence: [ops shutdown](/Users/scorpion/Desktop/Vela_VNEdge/server/src/ops/service.ts:104), [App.stop](/Users/scorpion/Desktop/Vela_VNEdge/server/src/app.ts:465), [executor stop/flush](/Users/scorpion/Desktop/Vela_VNEdge/server/src/execution/testnet.ts:100), [process exit](/Users/scorpion/Desktop/Vela_VNEdge/server/src/index.ts:23).
+Evidence: [ops shutdown](../server/src/ops/service.ts:104), [App.stop](../server/src/app.ts:465), [executor stop/flush](../server/src/execution/testnet.ts:100), [process exit](../server/src/index.ts:23).
 
 Shutdown waits for Pine queue/busy counts while the market feed and scanner event producers are still active. It does not await the executor queue; executor `stop()` only clears its intervals. The process then exits. An accepted worker decision or persisted paper fill can therefore outlive the checked queue and be interrupted during exchange execution. Realtime, validation, ML, and scanner-retune timers also lack a common dispose lifecycle.
 
@@ -151,7 +151,7 @@ Validation construction is hidden inside HTTP route registration through `attach
 
 **11. P2 — Calibrated model metrics reuse the data that fitted the calibration.**
 
-Evidence: [trainLogReg](/Users/scorpion/Desktop/Vela_VNEdge/server/src/ml/model.ts:91).
+Evidence: [trainLogReg](../server/src/ml/model.ts:91).
 
 The oldest samples train logistic regression and the newest holdout produces raw predictions. That same holdout then fits Platt scaling and measures calibrated Brier/log loss/reliability. The raw base-model holdout is separate from its fit; the calibrated metrics are not an independent test of the complete deployed model.
 
@@ -159,7 +159,7 @@ The oldest samples train logistic regression and the newest holdout produces raw
 
 **12. P2 — Independent API/event contracts already create incorrect UI state.**
 
-Evidence: [server void event](/Users/scorpion/Desktop/Vela_VNEdge/server/src/paper/engine.ts:500), [browser event union](/Users/scorpion/Desktop/Vela_VNEdge/dashboard/src/api/types.ts:389), [browser position reducer](/Users/scorpion/Desktop/Vela_VNEdge/dashboard/src/sse/SSEProvider.tsx:133), [position polling](/Users/scorpion/Desktop/Vela_VNEdge/dashboard/src/api/queries.ts:91).
+Evidence: [server void event](../server/src/paper/engine.ts:500), [browser event union](../dashboard/src/api/types.ts:389), [browser position reducer](../dashboard/src/sse/SSEProvider.tsx:133), [position polling](../dashboard/src/api/queries.ts:91).
 
 The server emits `type: 'voided'` for rejected exchange entries. The browser union only declares opened/updated/closed, and the reducer only removes closed positions. A voided position is therefore retained or inserted as open until a later snapshot corrects it. Runtime SSE data is cast to the declared type without checking it.
 
@@ -169,7 +169,7 @@ SSE also writes to every response without checking the write return value, so a 
 
 **Additional operational concern: readiness and clock ownership**
 
-[App.health](/Users/scorpion/Desktop/Vela_VNEdge/server/src/app.ts:187) always reports `status: 'ok'`, even though dependency health is included in other fields, and [uncaught exceptions](/Users/scorpion/Desktop/Vela_VNEdge/server/src/app.ts:130) are logged while the process continues. Monitoring must parse the detailed fields to detect a degraded trading runtime; the top-level status is not a readiness guarantee. Make readiness depend on required market data, reconciliation, and execution state, and use a controlled halt/restart policy after an unexpected invariant failure.
+[App.health](../server/src/app.ts:187) always reports `status: 'ok'`, even though dependency health is included in other fields, and [uncaught exceptions](../server/src/app.ts:130) are logged while the process continues. Monitoring must parse the detailed fields to detect a degraded trading runtime; the top-level status is not a readiness guarantee. Make readiness depend on required market data, reconciliation, and execution state, and use a controlled halt/restart policy after an unexpected invariant failure.
 
 Time is partly injected and partly read directly from `Date.now()`. The existing weekly risk test uses a September 22 clock, but a kill-triggered `paper.closeAll()` stamps exits using real time. On September 28, that nested trade can advance the risk week and clear the condition the test expects. A single runtime clock shared by engines, risk, execution, and tests would remove this discrepancy and make replay behavior more reliable.
 

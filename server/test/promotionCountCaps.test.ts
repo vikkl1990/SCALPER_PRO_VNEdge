@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {DEFAULT_CONFIG,validateConfig} from '../src/config.ts';
-import {removePromotionCountCaps} from '../../ops/remove-promotion-count-caps.ts';
+import {removePromotionCountCaps} from '../../ops/config/remove-promotion-count-caps.ts';
 
 test('promotion quota migration changes one flag only, is private/idempotent, and refuses production',t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'promotion-caps-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

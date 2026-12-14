@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {ConfigStore,DEFAULT_CONFIG} from '../config.ts';
 import {planSnapshot,MAX_RESEARCH_PLANS} from './executionPlans.ts';
-import {VNEDGE_IMPORT_PLANS} from '../../../ops/enable-vnedge-import-shadow.ts';
-import {LIQUID_IMPORT_PLANS,enableLiquidImportShadow} from '../../../ops/enable-liquid-import-shadow.ts';
+import {VNEDGE_IMPORT_PLANS} from '../../../ops/config/enable-vnedge-import-shadow.ts';
+import {LIQUID_IMPORT_PLANS,enableLiquidImportShadow} from '../../../ops/config/enable-liquid-import-shadow.ts';
 
 function fixture(t:{after:(fn:()=>void)=>void}){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'liquid-import-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

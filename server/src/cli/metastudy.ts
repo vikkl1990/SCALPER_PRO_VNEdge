@@ -14,7 +14,7 @@ import { backtestPolicy } from '../paper/policy.ts';
 import { createMetaStudy, META_CONTRACTS, META_PROFILES, type MetaScanner, type MetaCell } from '../meta/signals.ts';
 import type { Bar } from '../data/candleStore.ts';
 
-const outDir = path.resolve(process.env.OUT_DIR ?? 'data/reports/meta-study'); fs.mkdirSync(outDir, { recursive: true });
+const outDir = path.resolve(process.env.OUT_DIR ?? 'research/reports/meta-study'); fs.mkdirSync(outDir, { recursive: true });
 const cfg = new ConfigStore(process.env.META_CONFIG).get(), rest = new DeltaRest(), registry = new ScannerRegistry();
 const pool = new PinePool(2, 120000, processWorker);
 const end = Number(process.env.END_MS) || Math.floor(Date.now() / 14400000) * 14400000, start = end - (Number(process.env.DAYS) || 56) * 86400000, split = start + (end - start) / 2;

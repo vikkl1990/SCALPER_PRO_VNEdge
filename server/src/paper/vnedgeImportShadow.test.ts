@@ -10,7 +10,7 @@ import {PlanComparisons,type ComparisonScan} from './planComparisons.ts';
 import {planSnapshot,MAX_RESEARCH_PLANS} from './executionPlans.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
 import {STEALTH_NATIVE,TREND_CONTINUATION,plotPrefix} from '../scanners/plotLifecycle.ts';
-import {VNEDGE_IMPORT_PLANS,enableVnedgeImportShadow} from '../../../ops/enable-vnedge-import-shadow.ts';
+import {VNEDGE_IMPORT_PLANS,enableVnedgeImportShadow} from '../../../ops/config/enable-vnedge-import-shadow.ts';
 const T=1800000000000;
 function fixture(t:any){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vnedge-import-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

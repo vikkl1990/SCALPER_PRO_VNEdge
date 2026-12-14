@@ -22,13 +22,23 @@ const short = (key: string) => {
   return `${id.replace(/-zeiierman$/, '').replace(/-/g, ' ')} · ${tf}`
 }
 
-
 export function EdgeWatchPanel() {
   const qc = useQueryClient()
   const now = useNow(60_000)
-  const q = useQuery({ queryKey: ['edge-watch'], queryFn: api.edgeWatch, refetchInterval: 60_000, staleTime: 30_000 })
-  const resume = useMutation({ mutationFn: api.edgeWatchResume, onSuccess: (v) => qc.setQueryData(['edge-watch'], v) })
-  const run = useMutation({ mutationFn: api.edgeWatchRun, onSuccess: () => qc.invalidateQueries({ queryKey: ['edge-watch'] }) })
+  const q = useQuery({
+    queryKey: ['edge-watch'],
+    queryFn: api.edgeWatch,
+    refetchInterval: 60_000,
+    staleTime: 30_000,
+  })
+  const resume = useMutation({
+    mutationFn: api.edgeWatchResume,
+    onSuccess: (v) => qc.setQueryData(['edge-watch'], v),
+  })
+  const run = useMutation({
+    mutationFn: api.edgeWatchRun,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['edge-watch'] }),
+  })
   const v: EdgeWatchView | undefined = q.data
   const cells = Object.entries(v?.verdicts?.cells ?? {}) as Array<[string, CellVerdict]>
   const pauses = Object.entries(v?.pauses ?? {})
@@ -40,9 +50,14 @@ export function EdgeWatchPanel() {
   const days = (tf: string) => {
     const xs = arch?.coverage.filter((c) => c.tf === tf) ?? []
     if (!xs.length) return null
-    return { markets: xs.length, days: Math.min(...xs.map((c) => (c.to - c.from) / 86_400_000)), bars: xs.reduce((a, c) => a + c.bars, 0) }
+    return {
+      markets: xs.length,
+      days: Math.min(...xs.map((c) => (c.to - c.from) / 86_400_000)),
+      bars: xs.reduce((a, c) => a + c.bars, 0),
+    }
   }
-  const m1 = days('1m'), m5 = days('5m')
+  const m1 = days('1m'),
+    m5 = days('5m')
   return (
     <Section
       variant="panel"
@@ -71,14 +86,21 @@ export function EdgeWatchPanel() {
               <th className="num">Live trades</th>
               <th className="num">Live R / trade</th>
               <th className="num">Backtest R / trade</th>
-              <th className="num" title="How likely a live record this far below the backtest is by chance. Small = live is worse.">Chance if on track</th>
+              <th
+                className="num"
+                title="How likely a live record this far below the backtest is by chance. Small = live is worse."
+              >
+                Chance if on track
+              </th>
               <th>Verdict</th>
             </tr>
           </thead>
           <tbody>
             {!cells.length && (
               <tr>
-                <td colSpan={6} className="muted">{q.isLoading ? 'Loading…' : 'The first verdict runs a few minutes after the server starts.'}</td>
+                <td colSpan={6} className="muted">
+                  {q.isLoading ? 'Loading…' : 'The first verdict runs a few minutes after the server starts.'}
+                </td>
               </tr>
             )}
             {cells.map(([key, c]) => {
@@ -87,7 +109,9 @@ export function EdgeWatchPanel() {
                 <tr key={key} title={c.reason}>
                   <td>{short(key)}</td>
                   <td className="num mono">{c.n == null ? '–' : fmtInt(c.n)}</td>
-                  <td className={`num mono ${pnlClass(c.meanR)}`}>{c.meanR == null || !c.n ? '–' : fmtR(c.meanR)}</td>
+                  <td className={`num mono ${pnlClass(c.meanR)}`}>
+                    {c.meanR == null || !c.n ? '–' : fmtR(c.meanR)}
+                  </td>
                   <td className="num mono">{c.baselineMeanR == null ? '–' : fmtR(c.baselineMeanR)}</td>
                   <td className="num mono">{c.pBelow == null ? '–' : fmtPct(c.pBelow * 100, 0)}</td>
                   <td>

@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DEFAULT_CONFIG} from '../src/config.ts';
-import {enableWillyAll,WILLY_SCANNERS} from '../../ops/enable-willy-all-paper.ts';
-import {MARKETS} from '../../ops/enable-willy-trend-4h.ts';
+import {enableWillyAll,WILLY_SCANNERS} from '../../ops/config/enable-willy-all-paper.ts';
+import {MARKETS} from '../../ops/config/enable-willy-trend-4h.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 

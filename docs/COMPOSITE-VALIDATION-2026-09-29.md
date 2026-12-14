@@ -119,14 +119,14 @@ The earlier committed harness and results are preserved. This rerun removes thei
 Reproduce from the repository root:
 
 ```sh
-node --test _research/composite-validation-20260929/simulator.test.mjs
-VNEDGE_WORKER_HEAP_MB=1024 node --no-warnings=ExperimentalWarning _research/composite-validation-20260929/run.mjs
-node _research/composite-validation-20260929/report.mjs
+node --test research/studies/composite-validation-20260929/simulator.test.mjs
+VNEDGE_WORKER_HEAP_MB=1024 node --no-warnings=ExperimentalWarning research/studies/composite-validation-20260929/run.mjs
+node research/studies/composite-validation-20260929/report.mjs
 ```
 
 The runner reuses local snapshots and feature caches when fingerprints match. Delete or move only those research feature cache files if intentionally validating a changed Pine runtime; the current feature key does not contain the runtime version. The recorded verification file identifies the version used here.
 
-Artifacts: [frozen specification](/Users/scorpion/Desktop/Vela_VNEdge/_research/composite-validation-20260929/spec.json), [trade-level results](/Users/scorpion/Desktop/Vela_VNEdge/_research/composite-validation-20260929/results.json), [runner](/Users/scorpion/Desktop/Vela_VNEdge/_research/composite-validation-20260929/run.mjs), [execution tests](/Users/scorpion/Desktop/Vela_VNEdge/_research/composite-validation-20260929/simulator.test.mjs), [verification hashes](/Users/scorpion/Desktop/Vela_VNEdge/_research/composite-validation-20260929/verification.json).
+Artifacts: [frozen specification](../research/studies/composite-validation-20260929/spec.json), [trade-level results](../research/studies/composite-validation-20260929/results.json), [runner](../research/studies/composite-validation-20260929/run.mjs), [execution tests](../research/studies/composite-validation-20260929/simulator.test.mjs), [verification hashes](../research/studies/composite-validation-20260929/verification.json).
 
 ## Decision
 

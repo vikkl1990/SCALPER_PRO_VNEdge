@@ -24,7 +24,7 @@ This is the implementation and evaluation specification for the path from the cu
 
 The 6× rule is a risk-to-cost ratio, not a fixed 6× leverage setting. Preserve the current paper configuration while establishing the baseline. Shadow synthetic dollars never count as account profit or proof of capital feasibility. Historical journal rows remain intact; new evidence is identified by source, simulation, execution and policy versions.
 
-Evidence: [deployed repairs and validation](research/delta-execution-boundary-fix-2026-11-07.md), [execution validation](research/delta-execution-validation-2026-11-07.html), [machine-readable results](research/delta-execution-validation-2026-11-07.json), [realtime audit](research/delta-realtime-audit-2026-11-07.html). The earlier research measurements remain historical; the release status above supersedes the original plan's deployment status.
+Evidence: [deployed repairs and validation](../research/studies/delta-execution-boundary-fix-2026-11-07.md), [execution validation](../research/studies/delta-execution-validation-2026-11-07.html), [machine-readable results](../research/studies/delta-execution-validation-2026-11-07.json), [realtime audit](../research/studies/delta-realtime-audit-2026-11-07.html). The earlier research measurements remain historical; the release status above supersedes the original plan's deployment status.
 
 ## 2. Phase sequence and dependencies
 

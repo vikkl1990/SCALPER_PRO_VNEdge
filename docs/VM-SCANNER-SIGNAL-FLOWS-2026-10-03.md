@@ -2,7 +2,7 @@
 
 Read directly from `/opt/vnedge` at commit **0176e01d89a32863fe86c9e0a9119c565e58b6d0**. Service active. Configuration observed **2026-10-03 17:34:26 UTC**: 10 enabled scanner configurations, 26 explicit pairs, execution `paper`, fill source `candles`, automatic tuning disabled, regime minimum ATR 0.3% and minimum ER 0.25. Enabled configurations still need registry/health eligibility to run. Configured latency is 1,500 ms, but the delayed pending-entry branch is conditional on tape mode; candle mode opens directly after admission.
 
-Source was downloaded into `_research/vm-flows-20261003/snapshot/`. This is a read-only code trace; no service restart, order submission, or configuration change was made. The diagrams describe this deployed implementation, not a proposed redesign.
+Source was downloaded into `research/studies/vm-flows-20261003/snapshot/`. This is a read-only code trace; no service restart, order submission, or configuration change was made. The diagrams describe this deployed implementation, not a proposed redesign.
 
 ## 1. Scanner discovery and scheduling
 
@@ -182,6 +182,6 @@ This is the diagnostic sequence to use for recovery. A missing position is not e
 
 ## Source snapshot and method
 
-All file anchors above are relative to the saved VM snapshot, not the potentially newer working tree. Start at [App wiring](/Users/scorpion/Desktop/Vela_VNEdge/_research/vm-flows-20261003/snapshot/server/src/app.ts:75), [scanner engine](/Users/scorpion/Desktop/Vela_VNEdge/_research/vm-flows-20261003/snapshot/server/src/scanners/engine.ts:271), [extractor](/Users/scorpion/Desktop/Vela_VNEdge/_research/vm-flows-20261003/snapshot/server/src/scanners/extractor.ts:276), and [paper engine](/Users/scorpion/Desktop/Vela_VNEdge/_research/vm-flows-20261003/snapshot/server/src/paper/engine.ts:256).
+All file anchors above are relative to the saved VM snapshot, not the potentially newer working tree. Start at [App wiring](../research/studies/vm-flows-20261003/snapshot/server/src/app.ts:75), [scanner engine](../research/studies/vm-flows-20261003/snapshot/server/src/scanners/engine.ts:271), [extractor](../research/studies/vm-flows-20261003/snapshot/server/src/scanners/extractor.ts:276), and [paper engine](../research/studies/vm-flows-20261003/snapshot/server/src/paper/engine.ts:256).
 
 This deliverable is constructed from deployed source and selected configuration observations. It is not a runtime trace of every branch or a new performance test.

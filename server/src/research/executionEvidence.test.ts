@@ -10,7 +10,7 @@ import {Db} from '../db.ts';
 import {DEFAULT_CONFIG} from '../config.ts';
 import {resolveTradePolicy,saveTradePolicy} from '../paper/tradePolicy.ts';
 import {exportExecutionEvidence,median,levelProvenance,digest,verifyEvidenceSnapshot} from './executionEvidence.ts';
-import {exportArgs} from '../../../ops/export-execution-evidence.ts';
+import {exportArgs} from '../../../ops/research/export-execution-evidence.ts';
 const W={from:0,asOf:10_000_000,repositoryCommit:'test-revision'};
 function fixture(t:any){
  const dir=mkdtempSync(join(tmpdir(),'execution-evidence-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -99,7 +99,7 @@ test('snapshot checksum binds the evaluation window and summary as well as indiv
 
 test('export CLI writes one private snapshot and refuses to overwrite it or the source DB',t=>{
  const {add,path:dbPath,db}=fixture(t);add();const out=join(dbPath+'-export.json');
- const cli=fileURLToPath(new URL('../../../ops/export-execution-evidence.ts',import.meta.url));
+ const cli=fileURLToPath(new URL('../../../ops/research/export-execution-evidence.ts',import.meta.url));
  const args=['--no-warnings',cli,'--db',dbPath,'--from','1970-01-01T00:00:00Z','--as-of','2026-11-14T00:00:00Z','--out',out];
  const run=spawnSync(process.execPath,args,{encoding:'utf8'});assert.equal(run.status,0,run.stderr);
  const bytes=readFileSync(out);assert.equal(verifyEvidenceSnapshot(JSON.parse(bytes.toString())),true);

@@ -11,7 +11,7 @@ import {planSnapshot,planBacktest,MAX_RESEARCH_PLANS} from './executionPlans.ts'
 import {backtestPolicy} from './policy.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
 import {BREAKOUT_NATIVE,ML_RSI_NATIVE,plotPrefix} from '../scanners/plotLifecycle.ts';
-import {CONTRACT_LIFECYCLE_PLANS,enableContractLifecycleShadow} from '../../../ops/enable-contract-lifecycle-shadow.ts';
+import {CONTRACT_LIFECYCLE_PLANS,enableContractLifecycleShadow} from '../../../ops/config/enable-contract-lifecycle-shadow.ts';
 import {ScannerRegistry} from '../scanners/registry.ts';
 import {scannerContract} from '../scanners/contracts.ts';
 const T=1800000000000,H=900000;

@@ -27,7 +27,7 @@ Nothing in the report was found to be wrong. The runtime probe reproduces from `
 
 ## 2. The four strategies, tested as specified
 
-Harness: `_research/scanner-combinations-20260928/composite-test.ts`. Delta candles, 15m × 8,000
+Harness: `research/studies/scanner-combinations-20260928/composite-test.ts`. Delta candles, 15m × 8,000
 bars (7 Jul → 29 Sep) and 1h × 3,000 bars (27 May → 29 Sep), ETH, BTC, SOL. Components run through
 the Pine worker with audit plots appended in memory (the files were not edited). Fills at the next
 open with 2 bp slippage, 0.118% round-trip fee, stop first when stop and target share a bar, one

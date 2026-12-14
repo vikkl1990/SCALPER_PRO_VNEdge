@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {DEFAULT_CONFIG} from '../src/config.ts';
-import {enableEvaaReclaim,EVAA_RECLAIM} from '../../ops/enable-evaa-reclaim.ts';
+import {enableEvaaReclaim,EVAA_RECLAIM} from '../../ops/config/enable-evaa-reclaim.ts';
 
 test('EVAA migration is scoped, validated, backed up and idempotent',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vnedge-evaa-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

@@ -8,7 +8,7 @@ import {Db} from '../db.ts';
 import {PaperEngine} from './engine.ts';
 import {PlanComparisons,type ComparisonScan} from './planComparisons.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
-import {AUTHOR_SHADOW_PLANS,enableAuthorShadow} from '../../../ops/enable-author-shadow.ts';
+import {AUTHOR_SHADOW_PLANS,enableAuthorShadow} from '../../../ops/config/enable-author-shadow.ts';
 import {planBacktest,planSnapshot,MAX_RESEARCH_PLANS} from './executionPlans.ts';
 import {backtestPolicy} from './policy.ts';
 

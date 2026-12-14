@@ -6,7 +6,7 @@ import path from 'node:path';
 import {DEFAULT_CONFIG} from '../src/config.ts';
 import {Db} from '../src/db.ts';
 import {listTrackers} from '../src/incubator/tracker.ts';
-import {enableWillyTrend,MARKETS,SCANNERS,TRACKER} from '../../ops/enable-willy-trend-4h.ts';
+import {enableWillyTrend,MARKETS,SCANNERS,TRACKER} from '../../ops/config/enable-willy-trend-4h.ts';
 
 test('decision 365: the Willy trend pair goes on paper at 4h only, with a watch-only tracker on the other timeframes', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vnedge-willy-'));t.after(() => fs.rmSync(dir, {recursive: true, force: true}));

@@ -126,7 +126,7 @@ the internet pass the loopback check that guards first-run setup. The applicatio
 client. A proxy appends the peer it actually saw, so the rightmost address is the one the proxy
 added; a caller cannot put `127.0.0.1` there and pass the setup check. A direct connection cannot
 forge the header at all, because its peer is not loopback. nginx additionally refuses
-`/api/auth/setup` outright (see `ops/nginx-dashboard.conf.sample`), so the first administrator can
+`/api/auth/setup` outright (see `ops/deploy/nginx-dashboard.conf.sample`), so the first administrator can
 only ever be created over the SSH tunnel. A different proxy must set `X-Forwarded-For` to
 `$remote_addr` (one address, not a forwarded list), or the same hole opens.
 

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {ConfigStore,DEFAULT_CONFIG} from '../config.ts';
-import {BASKET_SHADOW_PLAN,enableBasketShadow} from '../../../ops/enable-basket-shadow.ts';
+import {BASKET_SHADOW_PLAN,enableBasketShadow} from '../../../ops/config/enable-basket-shadow.ts';
 import {BASKET_SCANNER} from './basket.ts';
 import {MAX_RESEARCH_PLANS,planSnapshot} from './executionPlans.ts';
 function fixture(t:any){

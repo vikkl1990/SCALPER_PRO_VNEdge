@@ -10,7 +10,7 @@ import {PlanComparisons} from '../paper/planComparisons.ts';
 import {planSnapshot,validateExecutionPlans,planScannerId} from '../paper/executionPlans.ts';
 import {SOL_FILTER_PLANS,solFilterResults} from './solTrendFilterStudy.ts';
 import {SOL_MAKER_FILTER_OFF,SOL_MAKER_FILTER_SOURCE} from '../scanners/solMakerExperiment.ts';
-import {enableSolTrendFilter} from '../../../ops/enable-sol-trend-filter.ts';
+import {enableSolTrendFilter} from '../../../ops/config/enable-sol-trend-filter.ts';
 import {candleReplayBlock} from '../paper/basket.ts';
 import {variantCompatibleSource} from '../scanners/variantCompat.ts';
 import {ScannerRegistry} from '../scanners/registry.ts';

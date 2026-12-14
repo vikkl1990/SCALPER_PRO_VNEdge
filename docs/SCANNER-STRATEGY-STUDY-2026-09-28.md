@@ -1,6 +1,6 @@
 # Scanner combinations and strategy design — 28 September 2026
 
-> **29 September test update:** The four proposals below have now been backtested. Trend continuation and range return lost in both halves on BTC, ETH and SOL; exact-level sweep reclaim was negative and sparse; compression breakout was positive on only eight trades. None merits live promotion from this evidence. See the [corrected validation report](/Users/scorpion/Desktop/Vela_VNEdge/docs/COMPOSITE-VALIDATION-2026-09-29.md). The implementation priorities below are the original research hypotheses, not recommendations supported by the subsequent results.
+> **29 September test update:** The four proposals below have now been backtested. Trend continuation and range return lost in both halves on BTC, ETH and SOL; exact-level sweep reclaim was negative and sparse; compression breakout was positive on only eight trades. None merits live promotion from this evidence. See the [corrected validation report](../docs/COMPOSITE-VALIDATION-2026-09-29.md). The implementation priorities below are the original research hypotheses, not recommendations supported by the subsequent results.
 
 **Yes: the library can support several coherent composite strategies. Build four role-based strategies first, and keep the existing contrarian family as an experimental benchmark. Combining every scanner that says “buy” will mostly multiply correlated signals and inconsistent meanings. No combination in this study is established as profitable.**
 
@@ -23,7 +23,7 @@ The current registry contains **2,591 entries**, rather than 800. The audit insp
 
 Backtest version 4 matches the current simulation version, but a version number does not establish matching source, inputs, adapter, or configuration. The older compatibility report contains 1,630 rows and cannot certify the expanded catalog. Historical profiles, compatibility status, and current registry status are distinct evidence sources.
 
-**Per-scanner deliverables:** [searchable catalog](/Users/scorpion/Desktop/Vela_VNEdge/_research/scanner-combinations-20260928/catalog.html), [complete machine-readable catalog](/Users/scorpion/Desktop/Vela_VNEdge/_research/scanner-combinations-20260928/catalog.json), and [reproducible audit](/Users/scorpion/Desktop/Vela_VNEdge/_research/scanner-combinations-20260928/audit.mjs). Each catalog row includes source identity, inferred roles, output evidence, temporal hazards, compatibility, profiles, and backtest coverage. The catalog deliberately distinguishes automated triage from the manual review below.
+**Per-scanner deliverables:** [searchable catalog](../research/studies/scanner-combinations-20260928/catalog.html), [complete machine-readable catalog](../research/studies/scanner-combinations-20260928/catalog.json), and [reproducible audit](../research/studies/scanner-combinations-20260928/audit.mjs). Each catalog row includes source identity, inferred roles, output evidence, temporal hazards, compatibility, profiles, and backtest coverage. The catalog deliberately distinguishes automated triage from the manual review below.
 
 ### Whole-library grouping
 
@@ -71,7 +71,7 @@ Start with a common exit baseline: stop 1.5 × completed-bar ATR(14) from the ac
 
 **Integration work:** expose Zero Lag's local numeric `trend`; explicitly evaluate closed 1h bars instead of pooling its five MTF alerts. Whitelist the Dynamic script's primary event and make event time the confirmation bar. Its duplicate plot titles and historical polylines are unsuitable as an automatic line-selection contract. A later relative-volume filter is an ablation, not a mandatory third trend indicator.
 
-Sources: [Zero Lag state and MTF calculations](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/tHK4O1Fi-Zero-Lag-Trend-Signals-MTF-AlgoAlpha.pine:25), [Dynamic bands and anchored state](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/pYlVdSoZ-Dynamic-Trend-Bands-Anchored-VWAP-Signals-BigBeluga.pine:25), [explicit trigger shapes](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/pYlVdSoZ-Dynamic-Trend-Bands-Anchored-VWAP-Signals-BigBeluga.pine:167).
+Sources: [Zero Lag state and MTF calculations](../scripts/pine/tHK4O1Fi-Zero-Lag-Trend-Signals-MTF-AlgoAlpha.pine:25), [Dynamic bands and anchored state](../scripts/pine/pYlVdSoZ-Dynamic-Trend-Bands-Anchored-VWAP-Signals-BigBeluga.pine:25), [explicit trigger shapes](../scripts/pine/pYlVdSoZ-Dynamic-Trend-Bands-Anchored-VWAP-Signals-BigBeluga.pine:167).
 
 ### Strategy 2 — compression-release breakout
 
@@ -85,7 +85,7 @@ An explicitly separate structural variant can stop beyond the broken zone's oppo
 
 **Why not add both Squeeze & Release and Squeeze Momentum Oscillator?** Their compression calculation shares smoothed ATR contraction logic. The momentum version already embeds that concept. Use one compression implementation at a time; test alternatives under a separate strategy version. Volume Energy Reservoirs is another compound compression/participation candidate, not a fourth independent confirmation to stack automatically.
 
-Sources: [PSI formula](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/Et6YD2t4-Squeeze-Index-LuxAlgo.pine:20), [breakout qualification](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/C7P8RWwU-High-Volume-Breakout-Targets-AlgoAlpha.pine:188), [Squeeze & Release](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/2rpsjnzA-Squeeze-Release-AlgoAlpha.pine:1), [Squeeze Momentum](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/WDsx1YV1-Squeeze-Momentum-Oscillator-AlgoAlpha.pine:1).
+Sources: [PSI formula](../scripts/pine/Et6YD2t4-Squeeze-Index-LuxAlgo.pine:20), [breakout qualification](../scripts/pine/C7P8RWwU-High-Volume-Breakout-Targets-AlgoAlpha.pine:188), [Squeeze & Release](../scripts/pine/2rpsjnzA-Squeeze-Release-AlgoAlpha.pine:1), [Squeeze Momentum](../scripts/pine/WDsx1YV1-Squeeze-Momentum-Oscillator-AlgoAlpha.pine:1).
 
 ### Strategy 3 — liquidity sweep and reclaim
 
@@ -99,7 +99,7 @@ Stop beyond the stored sweep extreme by 0.1 ATR(14); target 2R; time exit after 
 
 **Integration work:** expose swept level, swept extreme, event identity and confirmation time. The current generic event extraction cannot invent those missing fields. Keep ordinary and strong sweep classes as separate test variants; do not duplicate an event because both a shape and alert describe it.
 
-Sources: [sweep implementation](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/rDS0kick-Liquidity-Sweep-Filter-AlgoAlpha.pine:1), [distinct sweep and trend alert channels](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/rDS0kick-Liquidity-Sweep-Filter-AlgoAlpha.pine:234), [Range Oscillator](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/mlL8CpJq-Range-Oscillator-Zeiierman.pine:1).
+Sources: [sweep implementation](../scripts/pine/rDS0kick-Liquidity-Sweep-Filter-AlgoAlpha.pine:1), [distinct sweep and trend alert channels](../scripts/pine/rDS0kick-Liquidity-Sweep-Filter-AlgoAlpha.pine:234), [Range Oscillator](../scripts/pine/mlL8CpJq-Range-Oscillator-Zeiierman.pine:1).
 
 ### Strategy 4 — range return to value
 
@@ -111,7 +111,7 @@ The oscillator is `100 × (close − weightedMean) / (2 × ATR)`. Its ±100 thre
 
 Do not demand a bullish trend vote to enter this range-fading strategy. That would mix contradictory assumptions. A future strategy router should enable either trend continuation or range fading based on completed-bar state, with shared market exposure limits.
 
-Source: [regime ER calculation](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/MIEZDvM9-Market-Regime-Engine.pine:53).
+Source: [regime ER calculation](../scripts/pine/MIEZDvM9-Market-Regime-Engine.pine:53).
 
 ## 3. Manual shortlist findings and readiness
 
@@ -132,7 +132,7 @@ Source: [regime ER calculation](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine
 
 Examples to **defer despite attractive names**: `regime-filter`, `chop-guard-ranging-market-filter`, `volume-weighted-relative-strength-index-vwrsi`, `liquidity-sweeps`, and `pure-price-action-liquidity-sweeps` currently have incompatible registry status. A meaningful-looking name cannot override failed execution evidence.
 
-Reactive Trail source has its own trade lifecycle and structured entry alerts, including SL/TP. Do not copy its active stop blindly into a position entered by a different component: its state may belong to a different entry or side. Source: [trail and lifecycle](/Users/scorpion/Desktop/Vela_VNEdge/scripts/pine/73fIFFEV-Reactive-Trail-System-WillyAlgoTrader.pine:459).
+Reactive Trail source has its own trade lifecycle and structured entry alerts, including SL/TP. Do not copy its active stop blindly into a position entered by a different component: its state may belong to a different entry or side. Source: [trail and lifecycle](../scripts/pine/73fIFFEV-Reactive-Trail-System-WillyAlgoTrader.pine:459).
 
 ## 4. Fresh offline verification
 
@@ -146,7 +146,7 @@ Numeric output comparison found:
 
 The probe appended diagnostic plots in memory for Market Regime and High Volume Breakout; their Pine files were not edited. The results retain original and probe-source hashes. These are runtime and numeric-output smoke checks, not a profitability backtest, exhaustive alert/pivot verification, or TradingView parity certification.
 
-Exact dataset: bar-open epoch milliseconds **1784764800000–1789995600000**. Dataset hash and all comparison details are in [runtime-probes.json](/Users/scorpion/Desktop/Vela_VNEdge/_research/scanner-combinations-20260928/runtime-probes.json). Reproduce with [probe.mjs](/Users/scorpion/Desktop/Vela_VNEdge/_research/scanner-combinations-20260928/probe.mjs).
+Exact dataset: bar-open epoch milliseconds **1784764800000–1789995600000**. Dataset hash and all comparison details are in [runtime-probes.json](../research/studies/scanner-combinations-20260928/runtime-probes.json). Reproduce with [probe.mjs](../research/studies/scanner-combinations-20260928/probe.mjs).
 
 ## 5. Existing family experiment: useful hypotheses, unreliable validation boundary
 
@@ -156,11 +156,11 @@ The repository already contains `familylab.ts` and saved ETH/BTC/SOL results. It
 
 The directional score restricts forward outcomes to the first half. However, `isIndicator()` calculates flips and side occupancy over the **entire** vote array, and family diversity uses `agreement()` over the entire history. Trigger eligibility requires enough entries in both halves; threshold candidate eligibility also uses all-history event counts. Training trade statistics split by entry time, allowing a trade opened before the boundary to realize an exit after it.
 
-Consequently, family membership and eligibility are not first-half-only, contrary to the wording in the prior report. The score `agreement × sqrt(n)` also uses overlapping horizons and should not be interpreted as an independent-sample significance test. Sources: [eligibility and family formation](/Users/scorpion/Desktop/Vela_VNEdge/server/src/cli/familylab.ts:212), [trigger selection](/Users/scorpion/Desktop/Vela_VNEdge/server/src/cli/familylab.ts:270), [entry-time split](/Users/scorpion/Desktop/Vela_VNEdge/server/src/cli/familylab.ts:202).
+Consequently, family membership and eligibility are not first-half-only, contrary to the wording in the prior report. The score `agreement × sqrt(n)` also uses overlapping horizons and should not be interpreted as an independent-sample significance test. Sources: [eligibility and family formation](../server/src/cli/familylab.ts:212), [trigger selection](../server/src/cli/familylab.ts:270), [entry-time split](../server/src/cli/familylab.ts:202).
 
 ### “Transfer” can change the strategy
 
-The picks file stores member identities/readings/signs and trigger thresholds, but no single frozen consensus threshold. Transfer enumerates consensus thresholds again. Missing members are removed and trigger thresholds can be lowered to fit the available members. That changes the rule unless explicitly treated as a different variant. Source: [transfer implementation](/Users/scorpion/Desktop/Vela_VNEdge/server/src/cli/familylab.ts:324).
+The picks file stores member identities/readings/signs and trigger thresholds, but no single frozen consensus threshold. Transfer enumerates consensus thresholds again. Missing members are removed and trigger thresholds can be lowered to fit the available members. That changes the rule unless explicitly treated as a different variant. Source: [transfer implementation](../server/src/cli/familylab.ts:324).
 
 For the saved **4h family5**, the following is the correct same-threshold comparison. Values are historical average R/trade for each report's second half, with trade counts in parentheses; they are not fresh validated results.
 
@@ -194,13 +194,13 @@ The threshold applies to the **signed sum**, not “any two scanners agree.” S
 
 Normalized-code duplicates include PM Range Breakout Retest Fade, Moja Strategia Harami BB, Fast Scalper with Stops, and multiple reimports of the same strategy. Duplicate Moja rows also appear in the promising result list. They are one piece of evidence, not independent corroboration.
 
-Generic `colorSign()` and oscillator selection can confuse volatility, bullish direction, overextension and decorative colors. Squeeze & Release is a concrete example: a positive contraction value should not automatically count as bullish. [Reading extraction](/Users/scorpion/Desktop/Vela_VNEdge/server/src/cli/familylab.ts:86) and [generic oscillator selection](/Users/scorpion/Desktop/Vela_VNEdge/server/src/scanners/rules.ts:275) need semantic adapters for a production composite.
+Generic `colorSign()` and oscillator selection can confuse volatility, bullish direction, overextension and decorative colors. Squeeze & Release is a concrete example: a positive contraction value should not automatically count as bullish. [Reading extraction](../server/src/cli/familylab.ts:86) and [generic oscillator selection](../server/src/scanners/rules.ts:275) need semantic adapters for a production composite.
 
-The historical state caches were not present locally, so the saved long-history study was not reproduced from scratch. All reported family values were re-read from the saved TSVs. [Reanalysis and picks](/Users/scorpion/Desktop/Vela_VNEdge/_research/scanner-combinations-20260928/existing-family-evidence.json).
+The historical state caches were not present locally, so the saved long-history study was not reproduced from scratch. All reported family values were re-read from the saved TSVs. [Reanalysis and picks](../research/studies/scanner-combinations-20260928/existing-family-evidence.json).
 
 ## 6. What to consolidate in the architecture
 
-The existing consensus filter is a **same-side event quorum**. It records a candidate and allows the Nth arriving scanner to pass under that scanner's identity. It does not express “ranging AND stretched AND reclaimed,” does not distinguish duplicate signal families, and does not make a composite own one position. Its symmetric time window can also include a later-bar vote when an older candidate arrives late. [Consensus implementation](/Users/scorpion/Desktop/Vela_VNEdge/server/src/validation/consensus.ts:1).
+The existing consensus filter is a **same-side event quorum**. It records a candidate and allows the Nth arriving scanner to pass under that scanner's identity. It does not express “ranging AND stretched AND reclaimed,” does not distinguish duplicate signal families, and does not make a composite own one position. Its symmetric time window can also include a later-bar vote when an older candidate arrives late. [Consensus implementation](../server/src/validation/consensus.ts:1).
 
 Add a small strategy composition layer between component calculation and execution:
 

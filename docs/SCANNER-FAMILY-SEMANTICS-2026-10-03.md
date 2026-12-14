@@ -12,7 +12,7 @@ There are **829 available sources with none of these direct calls: alert, alertc
 
 The two saved scanner-diagnostic reports used here contain base-result rows for **33 distinct scripts**. That is coverage of those reports only, not total research coverage. The prior exit, composite, family, and author studies remain relevant.
 
-Every entry has source identity/hash, output-call counts, historical compatibility evidence where available, saved diagnostic coverage, explicit-rule presence, and dependency/temporal flags in the [inventory](/Users/scorpion/Desktop/Vela_VNEdge/_research/family-semantics-20261003/inventory.json). Families are **routing hypotheses**, using name rules plus a few explicit corrections, not semantic certification. All matches are retained; 989 entries remain unclassified by these conservative name rules. The current exact totals are in [summary.json](/Users/scorpion/Desktop/Vela_VNEdge/_research/family-semantics-20261003/summary.json). Unclassified items remain a review queue. This is a family-level architecture review with representative source checks, not manual verification of every script.
+Every entry has source identity/hash, output-call counts, historical compatibility evidence where available, saved diagnostic coverage, explicit-rule presence, and dependency/temporal flags in the [inventory](../research/studies/family-semantics-20261003/inventory.json). Families are **routing hypotheses**, using name rules plus a few explicit corrections, not semantic certification. All matches are retained; 989 entries remain unclassified by these conservative name rules. The current exact totals are in [summary.json](../research/studies/family-semantics-20261003/summary.json). Unclassified items remain a review queue. This is a family-level architecture review with representative source checks, not manual verification of every script.
 
 ## What the tests actually show
 
@@ -29,7 +29,7 @@ Eight focused reproductions ran against the real extractor/rule/profile modules;
 | Wyckoff `Markup Started` / `Markdown Started` | No normalized events | Useful phase transitions are lost. A transition still needs an explicit entry policy before trading. |
 | Same-bar bullish BOS followed by an MSS reclaim condition | BOS survives; reclaim label disappears | Deduplication can erase the more specific setup identity before label evaluation. This tests the collision mechanism, not its observed frequency. |
 
-Evidence: [tests](/Users/scorpion/Desktop/Vela_VNEdge/_research/family-semantics-20261003/semantics.test.ts), [test log](/Users/scorpion/Desktop/Vela_VNEdge/_research/family-semantics-20261003/tests.log), extractor `server/src/scanners/extractor.ts:226–295`, generic oscillator selection `server/src/scanners/rules.ts:273–329`, profile classifier `server/src/scanners/profile.ts:33`.
+Evidence: [tests](../research/studies/family-semantics-20261003/semantics.test.ts), [test log](../research/studies/family-semantics-20261003/tests.log), extractor `server/src/scanners/extractor.ts:226–295`, generic oscillator selection `server/src/scanners/rules.ts:273–329`, profile classifier `server/src/scanners/profile.ts:33`.
 
 Two screening decisions magnify the uncertainty:
 

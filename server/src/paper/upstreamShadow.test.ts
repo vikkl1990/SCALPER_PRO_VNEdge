@@ -8,7 +8,7 @@ import {Db} from '../db.ts';
 import {PaperEngine} from './engine.ts';
 import {PlanComparisons,type ComparisonScan} from './planComparisons.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
-import {UPSTREAM_SHADOW_PLANS,enableUpstreamShadow} from '../../../ops/enable-upstream-shadow.ts';
+import {UPSTREAM_SHADOW_PLANS,enableUpstreamShadow} from '../../../ops/config/enable-upstream-shadow.ts';
 import {planEvents,planSnapshot,planScannerId,MAX_RESEARCH_PLANS} from './executionPlans.ts';
 import {resolveLevels} from './logic.ts';
 const T=1800000000000,H=900000;

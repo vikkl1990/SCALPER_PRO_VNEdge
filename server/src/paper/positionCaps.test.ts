@@ -8,8 +8,8 @@ import {Db} from '../db.ts';
 import {PaperEngine} from './engine.ts';
 import {RiskManager} from '../risk/manager.ts';
 import {resolveTradePolicy,saveTradePolicy} from './tradePolicy.ts';
-import {removeAccountPositionCaps} from '../../../ops/remove-account-position-caps.ts';
-import {removeMarketPositionCap} from '../../../ops/remove-market-position-cap.ts';
+import {removeAccountPositionCaps} from '../../../ops/config/remove-account-position-caps.ts';
+import {removeMarketPositionCap} from '../../../ops/config/remove-market-position-cap.ts';
 const T=1800000000000;
 function fixture(t:{after:(fn:()=>void)=>void},margin=50){
  const cfg=structuredClone(DEFAULT_CONFIG),db=new Db(':memory:');t.after(()=>db.db.close());let now=T;

@@ -10,7 +10,7 @@ The account paper book is losing despite a 63.3% win rate. Its 79 closed trades 
 - Earliest account entry: 28 September 00:00:03 IST. Latest close: **3 October 12:05:39 IST**. There are no 4 October closes in this snapshot.
 - Net = `realized_pnl - fees`; R = net / stored `risk_amount`, consistent with the engine's accounting. Realized P&L can include funding. These are simulated ledger dollars, not exchange profits.
 - Changing sizing/configuration makes this a mixed historical cohort. No account-return percentage is inferred without reconciling equity and resets.
-- Evidence: [snapshot](../_research/closed-journal-20261004/snapshot.json), [computed results and all 79 closed trades](../_research/closed-journal-20261004/analysis.json), [reproducible analysis](../_research/closed-journal-20261004/analyze.py). Run `python3 _research/closed-journal-20261004/analyze.py` from the repo root.
+- Evidence: [snapshot](../research/studies/closed-journal-20261004/snapshot.json), [computed results and all 79 closed trades](../research/studies/closed-journal-20261004/analysis.json), [reproducible analysis](../research/studies/closed-journal-20261004/analyze.py). Run `python3 research/studies/closed-journal-20261004/analyze.py` from the repo root.
 
 ## Results
 

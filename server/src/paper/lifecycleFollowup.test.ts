@@ -10,7 +10,7 @@ import {PlanComparisons,type ComparisonScan} from './planComparisons.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
 import {planSnapshot,planBacktest} from './executionPlans.ts';
 import {ScannerRegistry} from '../scanners/registry.ts';
-import {enableLifecycleShadow,LIFECYCLE_SHADOW_PLANS} from '../../../ops/enable-lifecycle-shadow.ts';
+import {enableLifecycleShadow,LIFECYCLE_SHADOW_PLANS} from '../../../ops/config/enable-lifecycle-shadow.ts';
 import {MAX_RESEARCH_PLANS} from './executionPlans.ts';
 const specs=JSON.parse(fs.readFileSync(new URL('../../../scripts/specs.json',import.meta.url),'utf8'));
 const ids=['reactive-trail-system-author-native','reaction-level-matrix-author-native','strat-trap-vwap-engine-author-native','smart-swing-vwap-zeiierman-author-retests'];

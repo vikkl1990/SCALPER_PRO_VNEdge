@@ -10,7 +10,7 @@ import {PlanComparisons} from '../paper/planComparisons.ts';
 import {planSnapshot,validateExecutionPlans} from '../paper/executionPlans.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';
 import {MAKER_UNIVERSE_PLANS,MAKER_UNIVERSE_CELLS} from './makerUniverseStudy.ts';
-import {enableMakerUniverseStudy} from '../../../ops/enable-maker-universe-study.ts';
+import {enableMakerUniverseStudy} from '../../../ops/config/enable-maker-universe-study.ts';
 import {ShadowRunner} from '../incubator/shadow.ts';
 
 function config(){

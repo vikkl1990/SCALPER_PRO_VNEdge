@@ -9,7 +9,7 @@ import {PaperEngine} from '../paper/engine.ts';
 import {PlanComparisons} from '../paper/planComparisons.ts';
 import {planSnapshot,planScannerId} from '../paper/executionPlans.ts';
 import {SOL_MAKER_REFERENCE,SOL_MAKER_SCANNER,solMakerReference} from './solMakerStudy.ts';
-import {enableSolMakerStudy} from '../../../ops/enable-sol-maker-study.ts';
+import {enableSolMakerStudy} from '../../../ops/config/enable-sol-maker-study.ts';
 import {OpenTradeMonitor} from './openTradeMonitor.ts';
 import {SCANNER_EARLY_EXIT,SCANNER_EARLY_STRESS} from './scannerEarlyExit.ts';
 import {eligibleEvidence} from '../evidence/trades.ts';

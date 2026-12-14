@@ -292,8 +292,8 @@ CandleCache (SQLite, 60–90 d)  ──bars──▶  PinePool (one run per scan
 
 ## Operations
 
-* **Supervision**: `ops/launchd/com.vnedge.server.plist` (KeepAlive, RunAtLoad, 10 s throttle,
-  45 s exit timeout) via `ops/install-launchd.sh`; `ops/pm2.config.cjs` for pm2.
+* **Supervision**: `ops/deploy/launchd/com.vnedge.server.plist` (KeepAlive, RunAtLoad, 10 s throttle,
+  45 s exit timeout) via `ops/deploy/install-launchd.sh`; `ops/deploy/pm2.config.cjs` for pm2.
 * **Shutdown**: SIGTERM/SIGINT → `OpsService.shutdown()`: timers off, wait ≤ `ops.shutdownTimeoutMs`
   for busy workers and the queue, `App.stop()`, log flush; a hard exit fires 10 s after the timeout.
 * **Alerts**: conditions are evaluated regardless of configuration (they show in `/api/health`

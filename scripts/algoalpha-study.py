@@ -11,7 +11,7 @@ import csv, json, re, sys, collections
 
 survey = list(csv.DictReader(open(sys.argv[1]), delimiter='\t'))
 man = {x['id']: x for x in json.load(open('scripts/manifest.json'))}
-desc = json.load(open('data/imports/AlgoAlpha-descriptions.json'))
+desc = json.load(open('research/imports/AlgoAlpha-descriptions.json'))
 ids = [i for i, x in man.items() if x.get('author') == 'AlgoAlpha']
 by_pub = {x['pub']: i for i, x in man.items() if x.get('author') == 'AlgoAlpha' and x.get('pub')}
 meta = {by_pub[p]: d for p, d in desc.items() if p in by_pub}

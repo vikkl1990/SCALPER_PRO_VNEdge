@@ -1,5 +1,6 @@
 /** GET /api/trading/overview: the account, the entry funnel, each scanner live beside its backtest, and the policy. */
-export type FunnelStage = 'opened' | 'cost' | 'trend' | 'burst' | 'cooldown' | 'caps' | 'regime' | 'risk' | 'ignored' | 'other'
+export type FunnelStage =
+  'opened' | 'cost' | 'trend' | 'burst' | 'cooldown' | 'caps' | 'regime' | 'risk' | 'ignored' | 'other'
 
 export interface TradeRecord {
   trades: number
@@ -49,7 +50,10 @@ export interface TradingOverview {
     openPositions: number
   }
   window: TradeRecord & { opened: number; perDay: number }
-  funnel: { fired: number; stages: Array<{ stage: FunnelStage; label: string; n: number; example: string | null }> }
+  funnel: {
+    fired: number
+    stages: Array<{ stage: FunnelStage; label: string; n: number; example: string | null }>
+  }
   scanners: ScannerOverview[]
   policy: {
     costRatio: number

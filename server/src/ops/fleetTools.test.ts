@@ -7,10 +7,10 @@ import { ConfigStore } from '../config.ts';
 import { Db } from '../db.ts';
 import { IncubatorStore } from '../incubator/store.ts';
 import { scannerPairs } from '../scanners/allocation.ts';
-import { enableFleet, readFleet, releaseFleet } from '../../../ops/enable-fleet-b.ts';
-import { parseCell, startJudging } from '../../../ops/start-judging-tracked.ts';
-import { commitFleetConfig, requireFleetMaintenance } from '../../../ops/fleet-maintenance.ts';
-import { clusteredSe, scoreTrades, scoreFleet, type ScoredTrade } from '../../../ops/score-fleet-b.ts';
+import { enableFleet, readFleet, releaseFleet } from '../../../ops/config/enable-fleet-b.ts';
+import { parseCell, startJudging } from '../../../ops/config/start-judging-tracked.ts';
+import { commitFleetConfig, requireFleetMaintenance } from '../../../ops/config/fleet-maintenance.ts';
+import { clusteredSe, scoreTrades, scoreFleet, type ScoredTrade } from '../../../ops/research/score-fleet-b.ts';
 
 const DAY = 86_400_000;
 const T0 = Date.UTC(2026, 10, 21);
@@ -136,7 +136,7 @@ test('release removes exactly what was added and puts back what the run enabled 
 });
 
 test('the frozen list in the repo is well formed and respects its own caps', () => {
-  const def = readFleet(path.resolve(import.meta.dirname, '../../../docs/research/fleet-b-2026-11-21/cells.json'));
+  const def = readFleet(path.resolve(import.meta.dirname, '../../../research/studies/fleet-b-2026-11-21/cells.json'));
   assert.equal(def.id, 'fleet-b');
   assert.equal(def.cells.length, 12);
   const per = (k: 'scannerId' | 'symbol') => { const m = new Map<string, number>(); for (const c of def.cells) m.set(c[k], (m.get(c[k]) ?? 0) + 1); return Math.max(...m.values()); };

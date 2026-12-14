@@ -84,7 +84,7 @@ The reviewed code includes stronger execution-mode checks, reset/exposure guards
 
 ## Tests and evidence
 
-Artifacts are in `_research/vm-review-20261003/`:
+Artifacts are in `research/studies/vm-review-20261003/`:
 
 - `snapshot/`: reviewed server source, updated for relevant changes through `c3edf77`.
 - `vm-state.json`: timestamped, sanitized VM observations from `4d2d129`.
@@ -97,8 +97,8 @@ The existing tests cover scanner scheduling/tuning, risk, incubation, exchange e
 Run from the repository root:
 
 ```sh
-node --no-warnings _research/vm-review-20261003/repro.mjs
-node --no-warnings --test _research/vm-review-20261003/exchange-repro.test.ts
+node --no-warnings research/studies/vm-review-20261003/repro.mjs
+node --no-warnings --test research/studies/vm-review-20261003/exchange-repro.test.ts
 ```
 
 Priority for follow-up: restore validation/live strategy parity and transactional position creation first; fix canonical pair consumers and missing-data handling; repair and verify execution accounting before relying on exchange mode. This review adds evidence and documentation only; application fixes remain outstanding.

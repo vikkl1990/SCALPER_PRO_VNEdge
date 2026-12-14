@@ -8,7 +8,7 @@ import {DEFAULT_CONFIG,validateConfig} from '../config.ts';
 import {PaperEngine} from './engine.ts';
 import {planSnapshot,planBacktest} from './executionPlans.ts';
 import {twoBarFailure} from './failedTradeExit.ts';
-import {EVAA_FLOOR_PLANS,EXIT_STUDY_PLANS,enableTwoBarShadow} from '../../../ops/enable-two-bar-shadow.ts';
+import {EVAA_FLOOR_PLANS,EXIT_STUDY_PLANS,enableTwoBarShadow} from '../../../ops/config/enable-two-bar-shadow.ts';
 const T=1800000000000,M=60000,source='trend-impulse-channels-zeiierman';
 function setup(t:any,symbol='INITUSD',side:'long'|'short'='long',candidate=true){
  const db=new Db(':memory:');t.after(()=>db.db.close());let now=T;

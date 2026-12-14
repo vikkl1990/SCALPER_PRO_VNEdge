@@ -1,18 +1,32 @@
+# dependencies and builds
 node_modules/
-data/*.db*
-data/config.json
-data/config.json.before-*
-data/logs/
-data/secrets/
 dashboard/dist/
-.env
-_research/node_modules/
-.claude/worktrees/
-data/backups/
-data/replay/
+
+# runtime state: config, databases, logs, backups, replay (created by the server, never committed)
+data/
 data-test/
 server/data/
 
-# Rendered dashboard checks
+# secrets
+.env
+.env.*
+
+# local tooling
+.claude/worktrees/
+.claude/settings.local.json
+
+# rendered dashboard checks
 dashboard/test-results/
 dashboard/playwright-report/
+dashboard/playwright.local.config.ts
+
+# editor and OS clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# python
+__pycache__/
+*.pyc

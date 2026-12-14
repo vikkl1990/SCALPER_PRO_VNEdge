@@ -1,5 +1,5 @@
 /**
- * Decision 241: three faults in the alert reader, found by the line-by-line script study (docs/research/script-study-2026-11-12).
+ * Decision 241: three faults in the alert reader, found by the line-by-line script study (research/studies/script-study-2026-11-12).
  *
  *  1. A reversal written "Long → Short" closes the long. The reader took the first side word and inverted it, so the
  *     close was filed for the short side and the long stayed open.

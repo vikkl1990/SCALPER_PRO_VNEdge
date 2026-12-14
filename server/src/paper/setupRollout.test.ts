@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {Db} from '../db.ts';
 import {DEFAULT_CONFIG} from '../config.ts';
 import {MAX_RESEARCH_PLANS} from './executionPlans.ts';
-import {RETIRED_SETUP_PLANS,enableSetupComparisons} from '../../../ops/enable-setup-comparisons.ts';
+import {RETIRED_SETUP_PLANS,enableSetupComparisons} from '../../../ops/config/enable-setup-comparisons.ts';
 
 function fixture(t:TestContext){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'setup-rollout-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));

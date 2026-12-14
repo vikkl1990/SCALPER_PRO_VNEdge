@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {buildReview,renderReview} from '../../../ops/build-execution-contract-review.ts';
+import {buildReview,renderReview} from '../../../ops/research/build-execution-contract-review.ts';
 import {exportExecutionEvidence} from './executionEvidence.ts';
 import {Db} from '../db.ts';
 import {DEFAULT_CONFIG} from '../config.ts';

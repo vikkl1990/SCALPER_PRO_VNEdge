@@ -1398,7 +1398,7 @@ surfaces. Those are the next items in the rebuild.
 
 The 22 trade-plan scripts (decision 48's group A plus Self-Aware Trend System) re-surveyed on
 8 markets × 15m/1h/4h, before and after the rebuild, then once more under their authors' own exit
-model (three targets, break-even after TP1, no trail). Rows in `data/reports/2026-09-28-willy-*.tsv`.
+model (three targets, break-even after TP1, no trail). Rows in `research/reports/2026-09-28-willy-*.tsv`.
 
 | reading | trades | total R | net $ | R/trade | 1st half | 2nd half |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1436,7 +1436,7 @@ trades thirty were green at some point; every one that reached +1R was captured 
 below +1R, where decisions 36 and 39 found every protective rule lost money on the old fleet.
 
 Re-fitted on the current 35-pair fleet (`npm run fitexits`, 15m, 8,000 bars, 21 policies, first half
-fits, second half judges, `data/reports/2026-09-28-fitexits-fleet.json`):
+fits, second half judges, `research/reports/2026-09-28-fitexits-fleet.json`):
 
 | policy | in sample | out of sample | vs current | out $ | markets better / worse |
 |---|---:|---:|---:|---:|---:|
@@ -1465,7 +1465,7 @@ trades that then ran.
 
 Asked, after decision 50, whether the trail could arm below +1R: a trade that peaks at +0.9R and
 turns keeps only the +0.25R lock. Six early-trail variants fitted on the current fleet against the
-deployed policy (`data/reports/2026-09-28-fitexits-trail.json`, 15m, 8,000 bars, halves, breadth):
+deployed policy (`research/reports/2026-09-28-fitexits-trail.json`, 15m, 8,000 bars, halves, breadth):
 
 | policy | in sample | out of sample | vs deployed | out $ | markets better / worse |
 |---|---:|---:|---:|---:|---:|
@@ -1490,7 +1490,7 @@ top of this and are not stacked unmeasured.
 The owner's goal: every pair armed with the same suitable lock and trail. UNIUSD, AKEUSD and
 ZECUSD still carried decision 36's override (`trailAfterR 1.5`, no steps, no stall), fitted on the
 old fleet. Judged on those three markets, the global policy of decisions 50–51 against the override
-(`data/reports/2026-09-28-fitexits-overrides.json`, 15m, 8,000 bars):
+(`research/reports/2026-09-28-fitexits-overrides.json`, 15m, 8,000 bars):
 
 | market | global: in / out / $ | old override: in / out / $ | trades |
 |---|---|---|---:|
@@ -1847,7 +1847,7 @@ backtest engine gained a gate that refuses an entry when the entry timeframe's K
 ratio over 20 bars is under a floor (or its 14-bar choppiness index over a ceiling), and the
 survey judges every cell under several floors from the same script run. Fleet of 16 scanners ×
 12 account markets, ~80 days of 15m and ~160 days of 1h, the VM's exit settings, in halves
-(`data/reports/2026-10-01-whipsaw-gate-survey.tsv`):
+(`research/reports/2026-10-01-whipsaw-gate-survey.tsv`):
 
 | timeframe | gate | trades | E[R] | first half | second half | cells positive in both halves | ΣR |
 |---|---|---|---|---|---|---|---|
@@ -1877,7 +1877,7 @@ fleet's settings, no costs, wider stops, a 1R target, our levels only, the scrip
 efficiency gate, every signal inverted, longs only, shorts only — plus the excursion profile and
 the record per signal label, and a verdict that names the cause the numbers support with the fix
 to try. First batch: the fleet's 16 scanners and all 26 WillyAlgo scripts on 12 account markets at
-15m, 1h and 4h (`data/reports/2026-10-01-scanner-test-batch1.tsv`).
+15m, 1h and 4h (`research/reports/2026-10-01-scanner-test-batch1.tsv`).
 
 What it found on the first 880 cells: 120 pay as read; 93 are positive before costs and negative
 after (the cost-in-R rule, decision 66); 90 pay when every signal is read the other way — and
@@ -1916,7 +1916,7 @@ fixes; the leak goes upstream.
 
 The eight scanners whose reading changed (six label allow-lists, Dynamic RSI inverted, FIA with a
 4h higher timeframe instead of its 5-minute default) re-run through the scanner test on the same
-12 markets and three timeframes (`data/reports/2026-10-02-scanner-test-reread.tsv`). Expectancy
+12 markets and three timeframes (`research/reports/2026-10-02-scanner-test-reread.tsv`). Expectancy
 improved in 22 of 24 scanner × timeframe rows:
 
 | scanner | tf | before n / E[R] / cells both halves + | after |
@@ -1967,7 +1967,7 @@ with an efficiency-ratio floor the fleet is positive in both halves (decision 66
 2. **The whipsaw gate is live.** `risk.regime.minEr` (0.25) refuses an entry when the entry
    timeframe's Kaufman efficiency ratio over 20 closed bars is below the floor; the Signals page
    shows "regime: choppy (efficiency 0.18 < 0.25)".
-3. **The account trades 26 cells across 10 scanners** (`data/reports/2026-10-03-fleet-pairs.json`):
+3. **The account trades 26 cells across 10 scanners** (`research/reports/2026-10-03-fleet-pairs.json`):
    the 24 one-hour cells positive in both halves with at least eight trades each under the gate,
    plus two 15m cells with a positive live journal (AI Predictive Flow on UNI, Smart Swing VWAP on
    AKE). Markets: AKE, ETH, EVAA, FIL, LINK, PIEVERSE, SAGA, UNI, ZEC. Every other live pair went
@@ -2038,7 +2038,7 @@ predicts without the missing column and is retrained on load.
 
 **Scanner test run** for Value Area Reversion Signals, MSS Sweeps and Market Structure Volume
 Distribution on the nine live markets plus BTC, SOL and XRP at 15m and 1h
-(`data/reports/2026-10-03-scanner-test-step2*.{tsv,md}`). None earns a place:
+(`research/reports/2026-10-03-scanner-test-step2*.{tsv,md}`). None earns a place:
 
 - *Market Structure Volume Distribution* has no signal channel at all (no alert, alert condition
   or shape; boxes and lines only). The reviewer's "Structure Volume Profile Setups" does not exist
@@ -2060,7 +2060,7 @@ such a script therefore yields nothing; the label list must name the alert() mes
 
 ## 73. One reading contract across channels: the "dead scanner" diagnosis made attributable
 
-An outside family-semantics review (research artifacts under `_research/family-semantics-20261003/`,
+An outside family-semantics review (research artifacts under `research/studies/family-semantics-20261003/`,
 not tracked) reproduced eight reading defects against the extractor, the generic oscillator rule and
 the profile classifier. Six were real and are fixed; two are declined with reasons.
 
@@ -2283,7 +2283,7 @@ strategic, and four of them are code.
    and signals per hour, feed state, open positions, median close lag; fourteen days kept.
    `GET /api/ops/metrics/history?hours=` serves it and the Overview's "System, last 24 h" panel
    graphs it. The overnight kills of 4 October would have been a visibly rising line for hours.
-3. **One way to deploy.** `ops/deploy.sh` runs the checks, pushes, pulls, builds, restarts, and
+3. **One way to deploy.** `ops/deploy/deploy.sh` runs the checks, pushes, pulls, builds, restarts, and
    refuses within six hours of the last restart unless forced. Sixteen restarts in one day was the
    other half of the instability.
 4. **The backup restores.** The 02:00 UTC snapshot opened read-only: integrity ok, 748 positions,
@@ -2299,7 +2299,7 @@ family-lab holdout and an exchange demo session remain the next strategic items.
 
 The operator reported stops too wide in quiet markets or on the wrong side, then that the bot was
 dead, and asked for anything that reduces stop exits. The journal and a fresh scanner test answer
-both (`data/reports/2026-10-06-fleet-stop-variants.tsv`, the fleet's 26 cells, 1,617 trades).
+both (`research/reports/2026-10-06-fleet-stop-variants.tsv`, the fleet's 26 cells, 1,617 trades).
 
 **What the journal said.** No stop in 81 closed trades sat on the wrong side of its entry. 20 of
 30 stop exits never saw +0.25R and the median stop hit 15 minutes in: the entry was on the wrong
@@ -2343,7 +2343,7 @@ proposed.
 2. *A refresh with missing inputs could allow a market.* A failed ticker feed, an unread order
    book, or a missing candle series on a tracked market now refuses the market with the reason
    "unavailable: …", the rule decision 76 already applied to unjudged verdicts.
-3. *Deploy could restart after a failed remote build.* `ops/deploy.sh` now checks out the exact
+3. *Deploy could restart after a failed remote build.* `ops/deploy/deploy.sh` now checks out the exact
    tested commit, runs with pipefail on the VM, installs dependencies when the lockfile changed,
    builds before switching, and requires the API to answer after the restart.
 4. *Metrics mislabelled.* Runs per hour now counts pool completions, not distinct cells; close
@@ -2374,7 +2374,7 @@ picked on. The operator's standing instruction is the opposite, and the fleet is
 rate it was sized for. What the reviewers are right about is the method: the 26 live cells were
 chosen on the same history they were scored on, and that is the method that produced a −0.1R
 book. The expansion test (ten fleet scanners × the 29 markets the gate allowed, 571 cells,
-`data/reports/2026-10-08-fleet-expansion-*`) found 78 cells positive in both halves under the
+`research/reports/2026-10-08-fleet-expansion-*`) found 78 cells positive in both halves under the
 live settings. All 78 go to the shadow book, where the incubator gate judges them on trades it
 did not pick them on: 30 trades, 14 days, PF ≥ 1.2, 60% of weeks positive, ≥ 0.1R. None goes
 live on the test alone. If the operator wants the strictest 14 live now (n ≥ 25, both halves
@@ -2400,7 +2400,7 @@ missing-input refusals of decisions 76 and 82. **Kept:** the efficiency gate (+0
 
 **Fleet at the cap.** The 14 strongest cells from the 8 October expansion test (n ≥ 25, both
 halves ≥ +0.20R, first-bar stops ≤ 20%, listed in
-`data/reports/2026-10-08-fleet-expansion-selected.json`) join the 26: 40 cells on 19 markets,
+`research/reports/2026-10-08-fleet-expansion-selected.json`) join the 26: 40 cells on 19 markets,
 16 of them allowed by the gate as it now stands. They were chosen on the same history they
 were scored on, as decision 70's cells were; the operator takes them knowing that. The other
 64 measured cells stay in the shadow book.
@@ -2475,7 +2475,7 @@ repainting scripts: their history is not what a live run would have seen. The sc
 checks this (decision 85) and the screen will be made to use it next.
 
 **The fleet's own ten scanners are honest and have cells on the majors.** 420 cells across 14
-majors at 15m, 1h and 4h (`data/reports/2026-10-09-fleet-majors-*`), under the live settings
+majors at 15m, 1h and 4h (`research/reports/2026-10-09-fleet-majors-*`), under the live settings
 and the repaint check; not one repainted. 29 cells are positive in both halves with eight or
 more trades: BTC 2 (AI Predictive Flow 1h +0.18R, Structure-Anchored VWAP 1h +0.15R), ETH 2
 (Liquidity Trail Matrix 4h +0.30R, Smart Money Breakout 4h +0.12R), and 25 more on LINK, NEAR,
@@ -2542,7 +2542,7 @@ library that 1,200 separate traders cannot make is agreement: enter only when se
 scanners say the same thing on the same bar. `npm run agree` builds that series — an entry when at
 least K distinct scanners of the fleet raised the same side within two bars, dated at the K-th —
 and replays it beside each scanner alone under the live settings, on the fleet's 16 markets
-(`data/reports/2026-10-10-agreement-fleet-16-markets.tsv`).
+(`research/reports/2026-10-10-agreement-fleet-16-markets.tsv`).
 
 | 1h | trades | avg R | first half | second half | first-bar stops |
 |---|---|---|---|---|---|
@@ -2649,7 +2649,7 @@ has published; diffed by script id against the manifest it found ten open-source
 the last import: two from WillyAlgoTrader, one from AlgoAlpha, four from BigBeluga, three from
 Zeiierman. LuxAlgo's TradingView page had nothing new; the LuxAlgo Library site had 47, and the VM's
 weekly sync had already placed all 47 in its own overlay (`data/library`), where the design keeps
-them. The ten are in `scripts/` with their lists in `data/imports/*-new-20261011.json`.
+them. The ten are in `scripts/` with their lists in `research/imports/*-new-20261011.json`.
 
 Profiled on ETHUSD at 15m, 1h and 4h before anything else touched them: Wyckoff Range Engine is a
 full plan (entries with stop and targets, four per thousand 15m bars); ATR Trend Channel Signals
@@ -2665,7 +2665,7 @@ one that stops the other MTF scripts) and Supertrend Error-Adaptive Cloud indexe
 
 The operator's rule: a fresh script is tested on all pairs before anything is said about it. The
 ten of decision 92 ran on the 44 gate-allowed markets with enough history at 15m, 1h and 4h under
-the live settings (`data/reports/2026-10-12-new-scripts-all-markets.*`), then the three that raise
+the live settings (`research/reports/2026-10-12-new-scripts-all-markets.*`), then the three that raise
 entries went through the real admission screen on all 49 markets (`IDS=` on the nightly job, new).
 
 **What held up.** Levels Likely to Break (Zeiierman) is positive fleet-wide at every timeframe
@@ -2746,7 +2746,7 @@ diagnose variants, with a resting limit filled on the first minute that touches 
 fee, the stop measured from the fill, and the signal dropped when the pullback never comes.
 
 Run on 83 cells, every live fleet cell plus every shadow pair with fifteen or more trades, 9,183
-base trades (`data/reports/2026-10-13-entry-model-83-cells.*`):
+base trades (`research/reports/2026-10-13-entry-model-83-cells.*`):
 
 | Variant | Trades | R per trade | Cells better / worse than base | Stopped in the first bar |
 |---|---|---|---|---|
@@ -2775,7 +2775,7 @@ judged on the same question.
 The operator asked for the deep dive and a working design. The dive was run on data rather than
 argued: 1,799 shadow trades since 28 September, the ten-script all-markets run (decision 93), and
 three variant runs over the 83 cells that are the fleet and its best shadow pairs
-(`data/reports/2026-10-13-entry-model-*`, `2026-10-14-limit-entries-*`, `2026-10-14-cost-rule-*`).
+(`research/reports/2026-10-13-entry-model-*`, `2026-10-14-limit-entries-*`, `2026-10-14-cost-rule-*`).
 
 **Where the R goes.** On the same signals across 44 markets, 15m cells make +0.14R a trade before
 costs and −0.02R after fees and slippage; 1h cells +0.07R before and −0.01R after; 4h cells have
@@ -2915,7 +2915,7 @@ A TradeStation snippet (buy a stop at the breakout level when ADX(25) is under 1
 own average, one entry a day, out after N bars) became a Pine strategy with the missing pieces as
 inputs (the level is the prior 20-bar high, the average 10 bars, the hold 10 bars; crypto has no
 session), ran under PineTS with its own time exits, and was judged on 41 markets at 15m, 1h and 4h
-(`data/reports/2026-10-16-adx-quiet-breakout-41-markets.*`). Also checked: the TradingView author
+(`research/reports/2026-10-16-adx-quiet-breakout-41-markets.*`). Also checked: the TradingView author
 leventsen77 publishes eight scripts; seven are protected and the open one is a BIST stock-group
 screener that requests Turkish equities, so it cannot run here.
 
@@ -2962,7 +2962,7 @@ reading stays missing.
 
 Phase 3 of the build plan, run as planned: explicit regime rules, not clusters, judged on the 83
 cells against the honest base that pays the real book (decision 96), with a context gate in the
-backtest that can answer allow, block or unknown (`data/reports/2026-10-16-regime-test-83-cells.*`).
+backtest that can answer allow, block or unknown (`research/reports/2026-10-16-regime-test-83-cells.*`).
 Three rules, one window: trade only with BTC's 4h bias (rebuilt from candles for every bar, so the
 whole history is covered); fade the crowded funding side (Delta's own funding history per market,
 60 days); agree with Binance's top-trader long/short ratio (the only one with a history limit, 30
@@ -3623,7 +3623,7 @@ the Signals page are real rejections, as the rejection audit of decision 110 fou
 **Why.** The operator asked for the scalp logic on BTC and ETH from the 1m data. 180 days of 1m
 bars for both, 20 April to 17 October, 259,200 bars each, pulled from Delta. Costs as the account
 pays them: 11.8 bp per round trip as a taker, 4.7 bp as a maker; the book on the majors is
-negligible. The study is under `_research/scalp-majors-20261017/`.
+negligible. The study is under `research/studies/scalp-majors-20261017/`.
 
 **The structure.** A 1m bar moves 3.4 bp on BTC and 4.4 on ETH; 5m moves 7.5 and 9.8; an hour
 26 and 33. Autocorrelation of 1m and 5m returns is −0.01 to −0.02 at every lag; the variance
@@ -4170,7 +4170,7 @@ training set) and new information (a cell's own track record, which the features
 **The test.** Seven candidates, each trained only on data known before the test period, scored on
 the newest shadow trades; backtest rows from the test period were excluded, since they replay the
 same market moments. Two splits: the newest 30% of 1,665 shadow trades (500) and the newest 50%
-(833). Script: `_research/ml-retrain-20261019/experiment.py`.
+(833). Script: `research/studies/ml-retrain-20261019/experiment.py`.
 
 | candidate | AUC, newest 30% | AUC, newest 50% | sum R from dropping its lowest third |
 |---|---|---|---|
@@ -4642,7 +4642,7 @@ decision 134 does for strategy cells. The worktree stays in the session scratchp
 **Parity of the final build** (0.12.0 with both fixes) against 0.10.0 on the 189 scanners in live,
 shadow and tracker stages, BTCUSD 15m and SOLUSD 1h: 148 keep at least 90% of their signals on the
 same bars on both markets; 41 do not (30 strategies, 11 indicators; listed in
-`ops/engine-0.12-changed-scanners.txt`); none fails. fast-v-slow-moving-averages-strategy produces no
+`ops/config/engine-0.12-changed-scanners.txt`); none fails. fast-v-slow-moving-averages-strategy produces no
 trade under 0.12.0 on either market and will fall out at the screen. The suite passes (345).
 
 **Re-proof.** `cli/rescreen.ts` (dry run unless `APPLY=1`), through the incubator's store, logged as
@@ -4660,7 +4660,7 @@ dynamic-trend-bands-anchored-vwap-signals, the three whose signals changed most.
 
 **Why.** The operator asked what the LuxAlgo MCP (`mcp.luxalgo.com/mcp`, added to Claude Code for this
 project) and LuxAlgo's other updates mean here. Read over its HTTP endpoint (no key; the client is
-`_research/journal-20261018/luxalgo-mcp.py`; the catalogue pages from 0).
+`research/studies/journal-20261018/luxalgo-mcp.py`; the catalogue pages from 0).
 
 **Library.** 853 indicators in the catalogue; 800 are in the repo's manifest. Of the other 53, 47
 (January to October 2026, Valid BOS Pullback and Displacement Sweep Reversal among them) are already
@@ -5048,7 +5048,7 @@ script ran, and when the last one finished.
 | change | close seen | queue p50 / p90 | script p50 | wave done |
 |---|---|---|---|---|
 | before decision 165 (20 s wait, background tier, 6 workers) | — | 30 / 47 s | 0.48 s | 59.5 s |
-| 8 workers (`ops/systemd/vnedge.service.d/workers.conf`, approved by the operator) | 3.3 s | 19 / 31 s | 0.48 s | 38.6–39.4 s |
+| 8 workers (`ops/deploy/systemd/vnedge.service.d/workers.conf`, approved by the operator) | 3.3 s | 19 / 31 s | 0.48 s | 38.6–39.4 s |
 | workers recycled after 500 runs instead of 12 | 1.8 s | 34 / 45 s | 0.62 s | 51.7 s, reverted |
 | close announced after 1.5 s, checked every 250 ms (was 2.5 s, every second) | 1.8–2.0 s | | | kept |
 | recycling back to 12, waves ordered by what the account can act on (20:45) | 1.7 s | 19 / 31 s | 0.45 s | 37 s |
@@ -5109,7 +5109,7 @@ About $50 a trade passes. Proposed to the operator, not applied.
 
 The go-live rule and the Gates page both wait on an alert channel: a halt, a stranded position or a hunt result must
 reach a person. The bot reads `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` from its service environment (decision 18: never
-config.json, never the chat). `ops/telegram-setup.sh`, run by the operator with sudo on the VM:
+config.json, never the chat). `ops/deploy/telegram-setup.sh`, run by the operator with sudo on the VM:
 - reads the token hidden from the keyboard and checks it with Telegram's `getMe`;
 - finds the chat id from the message the operator sends the bot (`getUpdates`);
 - writes both to `/etc/systemd/system/vnedge.service.d/telegram.conf`, root-only (600), reloads and restarts the bot, waits
@@ -5348,7 +5348,7 @@ trailing-stop models of a different family from the fixed give-back, so they wer
 CC BY-NC-SA 4.0; `paper/luxExits.ts`, `modelTrail` in `paper/logic.ts`, `diagnose` variants `lux-*`) and run on
 the trail study's grid: the account's 15 scanners × BTC, ETH, SOL, XRP, ZEC, AKE × 15m/1h/4h, 4,000 bars, the spread
 paid, 221 cells, 8,658 trades. The account's ATR stop sets where every stop starts; a model only says how it moves,
-either replacing the trail or layered over it (whichever is higher wins). `_research/lux-exits-20261023/`.
+either replacing the trail or layered over it (whichever is higher wins). `research/studies/lux-exits-20261023/`.
 
 | exits | total R | R a trade | halves | cells positive | beats current |
 |---|---|---|---|---|---|
@@ -5406,7 +5406,7 @@ must pass the gate again; the operator can promote them by hand from the Incubat
 The incubator check showed the regime gate (`risk.regime.minEr` 0.25, Kaufman efficiency over 20 bars) refusing 1,051
 of about 1,730 shadow entries a day — 61%, the dominant filter on the book. Decision 147 had proposed 0.1. Measured on
 the trail study's grid (15 account scanners × 6 majors × 3 timeframes, 4,000 bars, spread paid, 216 cells):
-`_research/er-floor-20261023/`.
+`research/studies/er-floor-20261023/`.
 
 | floor | trades | total R | R a trade | halves | cells positive |
 |---|---|---|---|---|---|
@@ -5445,7 +5445,7 @@ of it four market-days since 16 October — too concentrated to act on).
 **Reversed (23 October, 17:00 UTC).** The gain was the phantom fill. Once a model level beyond the price is capped
 at the close (a market exit, the only fill such a stop can get), the same grid reads: current exits +549R, Market
 Structure over ours **+479R** (−13%), worse in both halves (+348/+131 against +382/+168), 93 cells worse and 66
-better, 2 of 15 scanners better, win rate 61.2% → 59.3%; replacing the trail −161R. `_research/lux-exits-20261023/capped/`.
+better, 2 of 15 scanners better, win rate 61.2% → 59.3%; replacing the trail −161R. `research/studies/lux-exits-20261023/capped/`.
 The structure stop is off for both books (`structureTrail.enabled: false` in the VM config, restart 17:00; the code
 default is off). What it leaves behind: twelve shadow positions and one account trade booked at phantom prices
 between 03:46 and 15:36 UTC (about +10R on the shadow book, concentrated in ZECUSD and ENAUSD 1h, which inflates
@@ -5460,7 +5460,7 @@ in a week) but admission ranks by screen score, which a coin with a 10% daily ra
 800 shadow slots; and the 227 tracked cells on the majors (decision 139) are watch-only. Measured on the trail study's
 grid, spread paid: the majors lose on 15m and on 1h (−50.8R over 1,165 trades, both halves) and pay on 4h (+209.9R over
 3,819, +0.055R a trade, 36 of 56 cells, 26 in both halves; ETH 4h +0.105); the alts pay more on 4h (+0.223) and the
-book holds 70 4h pairs against 358 on 15m. `_research/er-floor-20261023/` (the `spread` rows).
+book holds 70 4h pairs against 358 on 15m. `research/studies/er-floor-20261023/` (the `spread` rows).
 
 `admit.reserve`: capacity over and above `maxShadow`, each entry filled first from its own matching candidates by
 score under the same per-scanner caps, an active pair counting against the first entry it matches. Default
@@ -5505,7 +5505,7 @@ and live-shadow figure (the shadow book's own 4h record, PF 1.43 on 326 trades, 
 4h-only runs. The 1h/4h evidence is being re-run on the fixed tool.
 
 **The entry.** On 4h, across the fleet's 15 scanners and six markets, full 15m exit path, spread paid
-(`_research/entry-4h-20261024/`):
+(`research/studies/entry-4h-20261024/`):
 
 | entry | trades | total R | halves | cells better / worse than the market entry |
 |---|---|---|---|---|
@@ -5548,7 +5548,7 @@ pay at both (1h +0.119R a trade, 4h +0.082, both halves). The reserved majors pa
 any other; the mirror floor keeps the account out of them until they have a record.
 
 **The offset, measured fairly (spread paid in every row).** Fleet's 15 scanners × six markets, full 15m exit path
-(`_research/entry-fair-20261024/`):
+(`research/studies/entry-fair-20261024/`):
 
 | | market | limit at the signal price | 0.1 ATR back | 0.2 ATR back | 0.3 ATR back |
 |---|---|---|---|---|---|
@@ -6508,7 +6508,7 @@ Full-history/prefix event checks and recent-event checks against the runtime's
 1,000-bar history agree for all four cells. Fresh Delta India depth passes at
 $750 and $1,500 notional in both ETH and SOL. Snapshots do not replace fresh depth
 checks at every actual order. Summary evidence is in
-`docs/research/scanner-entry-2026-11-02.json`.
+`research/studies/scanner-entry-2026-11-02.json`.
 
 The four operator paper allocations use three new scanner ids. Only these ids get
 an explicit zero fixed ATR floor; the ordinary 0.3% default and ER/chop policy stay
@@ -6540,7 +6540,7 @@ reading policies extract the same 2,667 events, including timestamps, sides and
 labels. Some plot-shape groups changed; comparing extracted events avoids mistaking
 these rendering changes for altered signals. Local median runtime falls from
 198.5 to 147.0 ms; this is not a measured VM throughput or profit improvement.
-Evidence: `docs/research/vela-order-flow-2026-11-02.json`.
+Evidence: `research/studies/vela-order-flow-2026-11-02.json`.
 
 The chart gains optional direct Binance USDT perpetual, Hyperliquid perpetual
 and Coinbase USD spot comparisons for BTC/ETH/SOL. Each uses its own venue data
@@ -6750,7 +6750,7 @@ matched closed outcomes, unfinished trades, differing fills and missing coverage
 The matched subset alone is not a verdict. Old cohorts remain visible and no
 automatic promotion is introduced.
 
-Enable with `VNEDGE_CONFIG=data/config.json node ops/enable-pepe-exit-comparison.ts`
+Enable with `VNEDGE_CONFIG=data/config.json node ops/config/enable-pepe-exit-comparison.ts`
 while the service is stopped; `--dry-run` validates without changes. The migration
 checks paper mode, the source scheduler and reviewed control settings, preserves
 unrelated configuration, backs up before atomic replacement and is idempotent.
@@ -6832,7 +6832,7 @@ the last day's 51 regular-shadow 4h stops, 50 were longs; none had recorded +0.5
 Changing an exit armed beyond +0.5R cannot rescue that loss cohort. Do not turn
 these hypotheses into global gates or wider stops. Keep trading configuration
 unchanged and retain the existing prospective PEPE experiment. Full comparison
-and caveats: `docs/research/execution-entry-review-2026-11-06.json`.
+and caveats: `research/studies/execution-entry-review-2026-11-06.json`.
 
 SQLite concurrency reference: https://www.sqlite.org/isolation.html.
 
@@ -6886,7 +6886,7 @@ remaining ta consumer (`volume-delta-crypto-search`) still fails inside PineTS w
 Power Root SuperTrend in 15m, 1h, 4h and 1d frames without console errors. Enhanced
 Candle Sticks also ran, retaining its own input/timeframe warning on other frames. API checks
 confirmed exact bytes, 401 without authentication and 409 for a mismatched hash.
-Details: `docs/research/vela-import-review-2026-11-06.json`.
+Details: `research/studies/vela-import-review-2026-11-06.json`.
 
 **Limits.** Runtime success is not signal/economic qualification. No scanners are
 automatically promoted or enabled. The CME intrabar-proxy restriction remains;
@@ -6948,7 +6948,7 @@ rechecks, so their counts cannot be mistaken for a complete catalogue scan.
 
 ## 225. Repair interrupted Delta candles before releasing scanner closes (7 November 2026)
 
-A Delta India audit found the public feed delivering all 20 leading turnover markets promptly, while account exits still use the configured candle model. A 45.8-second VM probe measured approximately 38–62 ms median L1 delivery per symbol. The full findings, economics, boundaries and next implementation are in `docs/research/delta-realtime-audit-2026-11-07.html`, with machine-readable measurements alongside it.
+A Delta India audit found the public feed delivering all 20 leading turnover markets promptly, while account exits still use the configured candle model. A 45.8-second VM probe measured approximately 38–62 ms median L1 delivery per symbol. The full findings, economics, boundaries and next implementation are in `research/studies/delta-realtime-audit-2026-11-07.html`, with machine-readable measurements alongside it.
 
 The reliability changes add a per-series recovery barrier after disconnect, preserve the first interrupted candle until repaired, distinguish historical recovered closes, discard repairs from earlier connections, preserve newer websocket candles against in-flight REST responses, and coalesce duplicate resyncs. Recovery uses four workers; a failed or empty repair stays pending and is retried by maintenance. A refresh during a disconnected period cannot clear the barrier for the later reconnect.
 
@@ -6985,7 +6985,7 @@ Expose detached causal views of checksum-validated books; the research exit
 pricer walks bids for long exits and asks for shorts, reports partial liquidity,
 and rejects missing, stale, future, crossed or duplicate levels. It is not wired
 into production execution. The report and input hashes are saved under
-`docs/research/delta-execution-validation-2026-11-07.*`.
+`research/studies/delta-execution-validation-2026-11-07.*`.
 
 Proceed with the verified reliability fixes and complete multi-pair exit
 recording before judging a new TP/SL policy. Keep risk reduction available when
@@ -7053,7 +7053,7 @@ A separate candidate reducing losing cells after five comparable closes improved
 the earlier period but reduced later profits in all four comparisons. It was removed
 from the deployment, rather than selecting a favorable backtest. No loss-based
 allocation gate, pilot quota, exit-policy change or risk increase is introduced.
-Details: `docs/research/allocation-entry-validation-2026-11-09.json`.
+Details: `research/studies/allocation-entry-validation-2026-11-09.json`.
 
 
 ## 229. Upgrade Vela and bind contract-specific fees to new trade policies (9 November 2026)
@@ -7083,7 +7083,7 @@ fixtures verified four frames, pinned/transitive Pine libraries, footprint reque
 position overlays, editable inputs, themes, live updates, replay and chart teardown.
 Fixtures are not a profitability backtest. No strategy-profit improvement is claimed.
 
-Evidence: `docs/research/vela-product-fees-2026-11-09.json`.
+Evidence: `research/studies/vela-product-fees-2026-11-09.json`.
 
 
 ## 230. Verify account-specific scalper enrollment and activate future fee waivers (10 November 2026)
@@ -7166,15 +7166,15 @@ Scalper Offer verification alone changed the strategy identity and excluded othe
 
 Restored cells begin an immutable, prospective shadow window before copying, promotion or evidence-based sizing can use the compatible history. Keep current exact qualifiers; require the existing timeframe promotion standards, at least 20 new closes, positive chronological halves and positive forward R after 5bp extra round-trip friction. Reassess after losses and quarantine; changed strategies need a new window. Gated signals never qualify. The Incubator shows progress and blockers.
 
-This does not establish a profit improvement or change $150 margin, leverage settings, risk caps or paper mode. The 22-hour retrospective restoration lift was too fragile to authorize immediate additional paper trades. Details and validation: [rollout record](research/evidence-restoration-rollout-2026-11-10.md).
+This does not establish a profit improvement or change $150 margin, leverage settings, risk caps or paper mode. The 22-hour retrospective restoration lift was too fragile to authorize immediate additional paper trades. Details and validation: [rollout record](../research/studies/evidence-restoration-rollout-2026-11-10.md).
 
 ## 233. Recover fresh shadow closes and expose collection status (10 November 2026)
 
-Recover the newest still-fresh close after startup or verified candle repair, once per cell, with the original age deadline and worker limits. Do not replay stale entries or use interrupted candles. Persist per-cell scan receipts and show successful bars, waiting/errors, forward fills and entry refusals alongside restored-cell qualification. Operational activity never counts as promotion evidence. Keep all enrollment clocks, evidence standards, $150 margin and risk settings intact. See the [collection audit](research/restored-shadow-collection-2026-11-10.md).
+Recover the newest still-fresh close after startup or verified candle repair, once per cell, with the original age deadline and worker limits. Do not replay stale entries or use interrupted candles. Persist per-cell scan receipts and show successful bars, waiting/errors, forward fills and entry refusals alongside restored-cell qualification. Operational activity never counts as promotion evidence. Keep all enrollment clocks, evidence standards, $150 margin and risk settings intact. See the [collection audit](../research/studies/restored-shadow-collection-2026-11-10.md).
 
 ## 234. Price paper market exits causally after latency (11 November 2026)
 
-Bind new positions to simulation 211. A stop or other market exit creates a durable intent; only a fresh, post-arrival depth report may book its price, fees and quantity. Retain residual exposure on stale/missing depth and partial fills; recover intents across restart and roll back the entire report on write failure. Queue desired stop amendments before simulated acknowledgement. Prefer validated L2 streams; bound public REST fallback and prioritize the account without starving shadow retries. Preserve the $150 margin, risk caps, paper mode and existing bound trades. New execution evidence must not silently mix with older fills. Show pending exposure and fill provenance in Positions and Trade Replay. See the [validation and rollout record](research/causal-paper-exits-2026-11-11.md).
+Bind new positions to simulation 211. A stop or other market exit creates a durable intent; only a fresh, post-arrival depth report may book its price, fees and quantity. Retain residual exposure on stale/missing depth and partial fills; recover intents across restart and roll back the entire report on write failure. Queue desired stop amendments before simulated acknowledgement. Prefer validated L2 streams; bound public REST fallback and prioritize the account without starving shadow retries. Preserve the $150 margin, risk caps, paper mode and existing bound trades. New execution evidence must not silently mix with older fills. Show pending exposure and fill provenance in Positions and Trade Replay. See the [validation and rollout record](../research/studies/causal-paper-exits-2026-11-11.md).
 
 ## 235. Observe open trades and evaluate exits without changing execution (11 November 2026)
 
@@ -7190,13 +7190,13 @@ Validation covers latency and timestamp causality, bid/ask pricing, partial fill
 
 MACD / LABUSD / 1h may anchor its existing 0.1 ATR maker offset to the fresh executable quote. Keep the two-hour expiry, all entry gates and passive tick rounding. Require positive traded volume for this policy's candle/print fill proof; empty carried-forward prices cannot fill it. Bind the reference and proof rule to the pending order across restart. Unchanged cells and existing positions retain their policies. Candle backtests without a fresh historical quote refuse this entry model.
 
-The 23-setup OHLC comparison improved closed net R by about 0.76R with five SLs in both versions, but the later segment remained negative and one candidate position was unresolved. Missing historical depth, queues and funding prevent a production-equivalent performance claim. Start a fresh prospective shadow window before any paper qualification; do not pool old-policy results or counterfactuals. GTC maker alternatives failed cost stress, so their gates remain. Paper mode, $150 margin and risk/evidence caps remain unchanged. See the [seven-cell audit](research/seven-entry-blockers-2026-11-11.html).
+The 23-setup OHLC comparison improved closed net R by about 0.76R with five SLs in both versions, but the later segment remained negative and one candidate position was unresolved. Missing historical depth, queues and funding prevent a production-equivalent performance claim. Start a fresh prospective shadow window before any paper qualification; do not pool old-policy results or counterfactuals. GTC maker alternatives failed cost stress, so their gates remain. Paper mode, $150 margin and risk/evidence caps remain unchanged. See the [seven-cell audit](../research/studies/seven-entry-blockers-2026-11-11.html).
 
 ## 237. Resume committed reclaim setups, never downtime orders (11 November 2026)
 
 Persist each completed-minute reclaim transition atomically. Versioned pre-order setups may survive restart with their original policy, expiry and daily budget. Validate complete missing-minute history, but use it only to advance or invalidate a setup. A missed confirmation, source-timeframe close, data gap, expiry or changed policy cancels it. Only a fresh completed minute may place an order at current time, through the existing quote, depth, fee and risk checks. Short resting reclaim orders retain the existing restart cancellation safeguard; legacy setup progress is not inferred.
 
-The recorded SOL restart regression fails on the old engine and passes with the repair; recovered and uninterrupted runs produce identical order levels, sizing and policy. No historical trades are inserted. Paper mode, $150 margin, risk caps, evidence requirements and forward clocks remain unchanged. See the [recovery validation](research/reclaim-restart-2026-11-11.html).
+The recorded SOL restart regression fails on the old engine and passes with the repair; recovered and uninterrupted runs produce identical order levels, sizing and policy. No historical trades are inserted. Paper mode, $150 margin, risk caps, evidence requirements and forward clocks remain unchanged. See the [recovery validation](../research/studies/reclaim-restart-2026-11-11.html).
 
 ## 238. Preserve exact entry evidence; qualify earlier maker timing separately (11 November 2026)
 
@@ -7204,7 +7204,7 @@ Record maker crossing provenance as a candle or tape model, with placement, expi
 
 The optional `paper.makerTapeCells` rule fills only from a positive-volume fresh post-placement/recovery print before expiry. It has a scoped strategy identity and cannot qualify through candle-only backtests. No cells are enabled in this release: retained causal depth is insufficient to establish the required profit condition. Do not backdate existing fills or substitute future depth. Paper mode, $150 margin, risk caps, fee rules and evidence windows remain unchanged.
 
-Validation: 1,603 unchanged policy identities; 638 retained-trade regression scenarios with 1,190 identical financial ledger rows; 1,226 server and 25 dashboard tests, lint and build pass. The retained-trade comparison is compatibility validation, not a profitability backtest. See the [execution-evidence validation](research/maker-fill-evidence-2026-11-11.html).
+Validation: 1,603 unchanged policy identities; 638 retained-trade regression scenarios with 1,190 identical financial ledger rows; 1,226 server and 25 dashboard tests, lint and build pass. The retained-trade comparison is compatibility validation, not a profitability backtest. See the [execution-evidence validation](../research/studies/maker-fill-evidence-2026-11-11.html).
 
 ## 239. Retain causal replay and separate verifiable evaluation (11 November 2026)
 
@@ -7212,7 +7212,7 @@ Capture selected active and experimental markets in bounded compressed journals 
 
 Compare the full scanner entry/exit plan at the existing numeric prefix thresholds, and provide reproducible research checks at multiple closed-bar cutoffs and warm-up lengths. Insufficient or unfrozen external inputs are unknown. Trend Impulse's INIT/PARTI checks exposed warm-up sensitivity despite stable hidden-bar prefixes; no allocation change follows from that research result alone.
 
-Separate ML scores saved at entry from later rescoring, share the existing executed-evidence exclusions, and persist new model/training/features/decision/policy receipts. Only verified prospective receipts can propose a research candidate. Missing old provenance is not inferred; no historical threshold search authorizes a gate. Preserve paper mode, $150 margin, risk caps, evidence thresholds and forward clocks. See the [validation and operating record](research/replay-evaluation-2026-11-11.md).
+Separate ML scores saved at entry from later rescoring, share the existing executed-evidence exclusions, and persist new model/training/features/decision/policy receipts. Only verified prospective receipts can propose a research candidate. Missing old provenance is not inferred; no historical threshold search authorizes a gate. Preserve paper mode, $150 margin, risk caps, evidence thresholds and forward clocks. See the [validation and operating record](../research/studies/replay-evaluation-2026-11-11.md).
 
 
 ## 240. Reject stale trade arrivals; qualify maker timing separately (12 November 2026)
@@ -7221,11 +7221,11 @@ A timestamp can be valid but too old to drive real-time execution. Reject trade 
 
 A frozen 52-minute archive held 30,877 trades, including 74 delayed over five seconds in one burst. Three targeted stale/restart regressions fail on baseline. A paired replay of 984 prints for 40 policy-bound held positions changed no orders, exit intents, stops, P&L or fees. This is a bounded reconstruction, not a full profit backtest. A separate 638-trade fixed-input regression preserves 1,190 order rows and 1,603 policy identities.
 
-All 25 recorded maker fills had fresh trade-through and quote/depth support; median tick lead was only 29 ms. Only one trade was closed. That does not qualify switching maker timing or establish a profit benefit. Retain actual `paper_bar` and `paper_closed_minute` inputs with per-book receipt times prospectively: final OHLC cannot reconstruct partial candle arrival. Details and limitations: [research record](research/stale-tick-maker-2026-11-12.html).
+All 25 recorded maker fills had fresh trade-through and quote/depth support; median tick lead was only 29 ms. Only one trade was closed. That does not qualify switching maker timing or establish a profit benefit. Retain actual `paper_bar` and `paper_closed_minute` inputs with per-book receipt times prospectively: final OHLC cannot reconstruct partial candle arrival. Details and limitations: [research record](../research/studies/stale-tick-maker-2026-11-12.html).
 
 ## 241. Opt-in reader fixes for reversals, closing and failure titles, and "Dn" (12 November 2026)
 
-The line-by-line script study ([summary](research/script-study-2026-11-12/README.md)) found three faults in how the reader turns script outputs into events. Each is reproduced by a regression test against the current reader:
+The line-by-line script study ([summary](../research/studies/script-study-2026-11-12/README.md)) found three faults in how the reader turns script outputs into events. Each is reproduced by a regression test against the current reader:
 
 1. **Reversal sides.** "🔄 REVERSAL | Long → Short" is sent when a long closes. The reader took the first side word and inverted it, so the close was filed for the short side and the long stayed open. "Short → Long" happened to come out right, and "REVERSAL → LONG", which names only the new side, is unchanged.
 2. **Closing and failure titles.** A title that closes a position ("Cierre Long", "Salida Short", "Long Win", "Short Loss") or reports that a pattern failed ("Measured Move Invalidated", "Band Walk Ended", "Support lost", "Bull Brake") carries a direction word and was read as an entry. Closing a position is now an exit for the side it names; a failed pattern is information. A shape is not rescued by its geometry. Genuine SELL entries and the existing exit wordings are untouched.
@@ -7260,7 +7260,7 @@ The same ML classifier entry appears as an alert, a `Long/Short Signal` conditio
 
 PR #10 overlaps the already-deployed raw-result comparison path. Use its activity-based market proposal through that existing path: INITUSD for Trend Impulse, AIOTUSD for Liquidity Trail, JCTUSD for ML RSI and EVAAUSD for Cluster, all 15m. Preserve the enabled Liquidity ATR-maker source and identical execution on both arms; do not substitute the disabled base source or append a second set of eight plans. The local prefix checks found plausible forward opportunities under existing gates (ML RSI had three candidate entries passing known checks over seven days, none in the latest day). This is research-market selection, not account allocation or promotion. Current full-depth, quote, cost, integer-size and risk checks still decide each actual order.
 
-`ops/enable-reader-comparisons.ts --active-markets` replaces only the original, unedited eight ETH plans with eight new market identities. Dry run writes nothing; edited plans are refused; the migration is backed up and idempotent. Roll out with the service stopped and no original comparison orders or positions outstanding. Keep every other configuration field, $150 margin, risk caps and evidence rules unchanged. Comparison trades stay experimental and cannot qualify copying, promotion or sizing. Preserve the old ETH receipts. See [diagnostic evidence and limitations](research/reader-comparisons-check-2026-11-12.json).
+`ops/config/enable-reader-comparisons.ts --active-markets` replaces only the original, unedited eight ETH plans with eight new market identities. Dry run writes nothing; edited plans are refused; the migration is backed up and idempotent. Roll out with the service stopped and no original comparison orders or positions outstanding. Keep every other configuration field, $150 margin, risk caps and evidence rules unchanged. Comparison trades stay experimental and cannot qualify copying, promotion or sizing. Preserve the old ETH receipts. See [diagnostic evidence and limitations](../research/studies/reader-comparisons-check-2026-11-12.json).
 
 Regression coverage reproduces both identity and cross-channel matching faults, checks negative flip matches, verifies both maker arms require fresh post-placement trade-through, and checks configuration preservation and migration idempotence. These checks prove plumbing; forward fills and later net outcomes remain to be observed.
 
@@ -7276,7 +7276,7 @@ Add three disabled Willy profiles. Import the 12 November Structure-Anchored VWA
 
 For BigBeluga, direct source inspection plus extractor fixtures reproduced six gaps across three publications: Resistance Breakout was read short, Support Breakdown long, two flipped-level retests were omitted, and the short `Dn` outputs from Dynamic Trend Bands and Triangular Hull were omitted. Add three disabled `author-signals` variants with exact title-to-direction mappings and separate identities. These scripts provide signals/structure; their variants explicitly retain bot-managed exits rather than claiming a native stop/target lifecycle. No global Dn activation or changes to the enabled legacy readings.
 
-Validation: all 1,295 server tests pass, including actual Pine execution of the three Willy source files, malformed/context/filtered-event checks, old-reader controls, native-profile resolution, duplicate BigBeluga shapes, restart-safe amendments, and causal exits in both books. Server TypeScript checking passes. These are correctness checks using synthetic paths, not evidence of improved net returns. No VM configuration, paper mode, $150 margin, risk caps, evidence thresholds or existing positions changed. Six new profiles remain disabled; activation and paper admission require the existing evidence process. See the [per-publication BigBeluga review](research/bigbeluga-author-review-2026-11-13.html) and [reader reproductions](research/bigbeluga-reader-probes-2026-11-13.json).
+Validation: all 1,295 server tests pass, including actual Pine execution of the three Willy source files, malformed/context/filtered-event checks, old-reader controls, native-profile resolution, duplicate BigBeluga shapes, restart-safe amendments, and causal exits in both books. Server TypeScript checking passes. These are correctness checks using synthetic paths, not evidence of improved net returns. No VM configuration, paper mode, $150 margin, risk caps, evidence thresholds or existing positions changed. Six new profiles remain disabled; activation and paper admission require the existing evidence process. See the [per-publication BigBeluga review](../research/studies/bigbeluga-author-review-2026-11-13.html) and [reader reproductions](../research/studies/bigbeluga-reader-probes-2026-11-13.json).
 
 ## 245. Source-pinned author review in the Library (2026-11-14)
 
@@ -7286,7 +7286,7 @@ The Library detail now shows source-pinned entry conditions, context/management 
 
 The old RSI Volume Ladder verdict was too broad: its Pine code adds up to three legs and recalculates a shared bracket, while PaperEngine ignores same-direction adds. It is a single-position adaptation today. A native basket adapter would need actual-fill basket state, OCO amendments, cooldown parity and aggregate margin/risk accounting. Do not import its percentage-equity sizing. Absorption Reversal remains quarantined for the spacing-expression defect and unvalidated lower-timeframe coverage. Fear/Greed, Volume Delta Pivot Matrix and Trend FVG Delta remain context, not automatic entries. Preserve deliberate decisions 67/195 and the four independent reading comparisons.
 
-This change does not alter the deployed reader fixes, scanner activation, execution, evidence policy, paper mode, $150 margin or risk caps. Tests cover stale source/publication handling, shared-source claim isolation, all retained source hashes and configuration immutability. See [the full retained-script index and remaining review queue](research/library-author-reconciliation-2026-11-14.html). Native lifecycle correctness and profitability still require their own tests; this catalogue does not certify either.
+This change does not alter the deployed reader fixes, scanner activation, execution, evidence policy, paper mode, $150 margin or risk caps. Tests cover stale source/publication handling, shared-source claim isolation, all retained source hashes and configuration immutability. See [the full retained-script index and remaining review queue](../research/studies/library-author-reconciliation-2026-11-14.html). Native lifecycle correctness and profitability still require their own tests; this catalogue does not certify either.
 
 ## 246. Author review receipts and tested experimental profiles (2026-11-14)
 
@@ -7296,15 +7296,15 @@ Reproduce Liquidity Void Detector's direction mismatch: Buy-Side Imbalance descr
 
 Actual patched-source runs exercise both directions for the three BigBeluga signal profiles and Liquidity Void. Historical checks on 2,000 ETH 15m bars exercise all seven reviewed profiles, including the three Willy lifecycles. Fourteen sampled signal bars match prefix runs without later candles. These are source-output correctness checks, not tape-execution backtests or profit claims. Native shadow integration tests verify delayed fills, original targets, full research fees, stop amendments with acknowledgement latency, causal depth exits and exclusion from shared eligible evidence.
 
-`ops/enable-author-shadow.ts` adds five ETH 15m experimental plans: author-lifecycle Structure-Anchored VWAP, Synapse Trail Pro and Liquidity Trail Matrix, and exact-direction High Volume Pivot Zones / Dynamic Trend Bands. They use the five free slots, preserving all 25 existing plans and the 30-plan ceiling. THMA and Liquidity Void remain disabled pending research capacity. The script refuses changed profiles or edited plan IDs, supports a no-write dry run, backs up atomically and changes only `executionPlans`. Account scanner activation, paper mode, $150 margin, the existing 3% stop ceiling and all risk/evidence configuration remain untouched. The new trades are experimental and cannot qualify a cell for copying, promotion or sizing.
+`ops/config/enable-author-shadow.ts` adds five ETH 15m experimental plans: author-lifecycle Structure-Anchored VWAP, Synapse Trail Pro and Liquidity Trail Matrix, and exact-direction High Volume Pivot Zones / Dynamic Trend Bands. They use the five free slots, preserving all 25 existing plans and the 30-plan ceiling. THMA and Liquidity Void remain disabled pending research capacity. The script refuses changed profiles or edited plan IDs, supports a no-write dry run, backs up atomically and changes only `executionPlans`. Account scanner activation, paper mode, $150 margin, the existing 3% stop ceiling and all risk/evidence configuration remain untouched. The new trades are experimental and cannot qualify a cell for copying, promotion or sizing.
 
-Validation: 1,305 server tests, 25 dashboard tests, TypeScript, dashboard build/lint and receipt-validator checks pass. Dry run against the VM's relevant configuration passes. See [historical source checks](research/author-shadow-source-checks-2026-11-14.json) and [review coverage](research/library-author-reconciliation-2026-11-14.html).
+Validation: 1,305 server tests, 25 dashboard tests, TypeScript, dashboard build/lint and receipt-validator checks pass. Dry run against the VM's relevant configuration passes. See [historical source checks](../research/studies/author-shadow-source-checks-2026-11-14.json) and [review coverage](../research/studies/library-author-reconciliation-2026-11-14.html).
 
 ## 247. Author signal contracts and native replay parity (2026-11-14)
 
 Continue the publication/source reconciliation without rewriting measured legacy readers. Add six disabled profiles with separate reading identities. False Breakout names the failed move: Up is the author's short, Down its long. Adaptive Smart Money Liquidity permits only upper-wick rejection shorts and lower-wick rejection longs; discovery/removal, body liquidations and depth balance stay context. Zero-Lag MA reads confirmed box-retest labels, at label creation rather than the earlier drawing bar. Swing Failure reads its Bullish/Bearish Signal shapes: the source reuses the Swing Failure alert titles for zone mitigation, so the alert channel cannot identify a new authored reversal safely. Zone Shift requires a new exact label-text/style contract because both directions use the same diamond. Reader2 alone opts in; the source-confirmed runtime styles map explicitly to direction, missing/unknown styles fail closed, and an explicit non-entry title still wins. Empty/unset style fields preserve existing strategy identities. These profiles retain bot-managed exits; none claims an authored stop/target lifecycle or account eligibility.
 
-Actual Pine execution tests exercise both directions and exact output channels. On the same 2,000-bar ETH 15m history, these profiles yield 22/170/44/18 entries versus 22/711/0/36 from their controls. Twelve reviewed profiles pass 865 additional prefix runs covering every observed actionable-event bar after warm-up and regularly sampled quiet bars. No later candles are supplied in those runs. Quiet bars are sampled, not exhaustive, and these checks are not proof of profitable execution. See the [source comparisons](research/author-followup-source-checks-2026-11-14.json) and [prefix audit](research/author-prefix-checks-2026-11-14.json).
+Actual Pine execution tests exercise both directions and exact output channels. On the same 2,000-bar ETH 15m history, these profiles yield 22/170/44/18 entries versus 22/711/0/36 from their controls. Twelve reviewed profiles pass 865 additional prefix runs covering every observed actionable-event bar after warm-up and regularly sampled quiet bars. No later candles are supplied in those runs. Quiet bars are sampled, not exhaustive, and these checks are not proof of profitable execution. See the [source comparisons](../research/studies/author-followup-source-checks-2026-11-14.json) and [prefix audit](../research/studies/author-prefix-checks-2026-11-14.json).
 
 The standalone backtest command was bypassing scanner-specific inputs, timezone, readings, drawings and exit/entry policies. It now calls the existing shared historical observer and account-policy resolver, includes current Delta product fees and contract constraints, and labels candle-only results explicitly. A command-level regression fixture verifies that confirmed retest labels survive when the same script also declares unnamed crossover shapes. Current product fees remain a scenario, not a historical fee backfill.
 
@@ -7312,11 +7312,11 @@ The historical engine discarded every script amendment price while correctly dis
 
 Library distinguishes earlier source-study interpretations from newer reconciliation findings and explains each separate variant's purpose. Findings about the base reader are not presented as proof that its variant still has that fault. Research receipts continue to require exact publication/source hashes; unavailable or contradictory pages remain blocked. Full publication review is still in progress, with the latest coverage recorded in the generated index.
 
-A parity check against the deployed baseline and sanitized VM research configuration found zero changed strategy identities across 2,651 existing loaded scanners. Replay policy differs only for the three reader-3 native profiles. See [identity parity](research/author-policy-parity-2026-11-14.json).
+A parity check against the deployed baseline and sanitized VM research configuration found zero changed strategy identities across 2,651 existing loaded scanners. Replay policy differs only for the three reader-3 native profiles. See [identity parity](../research/studies/author-policy-parity-2026-11-14.json).
 
 Paper mode, $150 margin, risk caps, evidence thresholds and existing scanner readings remain unchanged. The five experiments from decision246 stay active; these six additional profiles remain disabled while the 30 research slots are occupied. Neither source tests nor candle comparisons supply promotion evidence.
 
-Breaker Blocks receives a separate retest-only profile. Its numbered retest alertconditions are entries; block formation, cancellation, mitigation and swing breaks are not. The runtime crashes on nullable drawing-method deletes and silently loses geometry through UDT method dispatch. A source-hash-pinned, variant-only compatibility adapter rewrites equivalent drawing namespace calls; a source change fails closed. The raw source and legacy scanner remain untouched. On 2,000 ETH 15m bars the candidate produces eight retests (five long, three short); 22 action/quiet prefix checks agree. See [Breaker compatibility and prefix evidence](research/author-breaker-prefix-checks-2026-11-14.json).
+Breaker Blocks receives a separate retest-only profile. Its numbered retest alertconditions are entries; block formation, cancellation, mitigation and swing breaks are not. The runtime crashes on nullable drawing-method deletes and silently loses geometry through UDT method dispatch. A source-hash-pinned, variant-only compatibility adapter rewrites equivalent drawing namespace calls; a source change fails closed. The raw source and legacy scanner remain untouched. On 2,000 ETH 15m bars the candidate produces eight retests (five long, three short); 22 action/quiet prefix checks agree. See [Breaker compatibility and prefix evidence](../research/studies/author-breaker-prefix-checks-2026-11-14.json).
 
 Release validation: 1,316 server tests pass, including real-source entry channels and shadow engine fills for the six additional profiles. Server type checking, 25 dashboard tests, dashboard lint/build and review-receipt validation pass. Source-output and synthetic fill tests establish correctness, not improved returns; forward observations remain separate from promotion evidence.
 
@@ -7377,7 +7377,7 @@ configured slots occupied. No plan is silently removed and capacity is not raise
 Validation: baseline-vs-corrected partial-target regression; quantity conservation,
 fees, aggregate budget, stop during TP, restart and database-failure tests; real
 Pine candidate/prefix checks. The saved ETH 15m candle simulation in
-`docs/research/basket-execution-validation-2026-11-14.json` checks lifecycle mechanics
+`research/studies/basket-execution-validation-2026-11-14.json` checks lifecycle mechanics
 using synthetic OHLC observations/depth, **not historical executable P&L or profit
 improvement**. Its 25 candidates produce three filled entries in two baskets, with
 seven restarts and zero eligible promotion trades. This is sufficient for deploying
@@ -7413,7 +7413,7 @@ account retain their previous execution identities.
 
 The user explicitly requested increasing research capacity during this work.
 `MAX_RESEARCH_PLANS` increases from 30 to 34, with no change to account position or
-daily-entry limits. `ops/enable-lifecycle-shadow.ts` installs four ETHUSD 15m plans
+daily-entry limits. `ops/config/enable-lifecycle-shadow.ts` installs four ETHUSD 15m plans
 through the existing guarded author-plan installer. It preserves all 30 old plans,
 supports a no-write dry run, backs up atomically, refuses edited profiles/plan IDs,
 and rejects overflow. The account scanner profiles remain disabled. These plans
@@ -7492,7 +7492,7 @@ restart recoveries over 1,019 closed candles. Native profiles produce four and s
 simulated fills respectively. This OHLC-derived tape/depth run tests mechanics,
 not executable profitability. Nine additional regression tests cover extraction,
 geometry, causal execution, registry descriptions and rollout isolation. See
-[the validation record](research/native-contract-lifecycles-2026-11-14.md). Other
+[the validation record](../research/studies/native-contract-lifecycles-2026-11-14.md). Other
 readiness gaps stay visible and require their own tested correction.
 
 ## 253. Research workspace views and truthful signal outcomes (14 November 2026)
@@ -7533,7 +7533,7 @@ Validation: 1,370 server tests, server typecheck, 32 dashboard tests, dashboard 
 
 Activate RSI Volume Ladder's reviewed basket adapter on ETHUSD 15m, using fresh production observations. Its three possible legs share the existing $150 margin budget and 3% stop-risk ceiling against the research plan's $1,000 reference equity. Accounting version 2 includes paid entry costs and the modeled combined stop exit; full research fees apply. Source-pinned RSI/volume conditions, spacing, targets, stops and cooldowns remain unchanged.
 
-The guarded `ops/enable-basket-shadow.ts` installer appends exactly one plan, requires paper mode and the reviewed sizing/reader settings, refuses an edited existing plan, supports a write-free dry run, backs up before atomic replacement, and is idempotent. Stop the service before applying it. Research capacity increases from 36 to 37 to preserve all existing experiments. Account capacity, scanner activation, risk settings and evidence eligibility do not change; this experiment cannot supply promotion evidence.
+The guarded `ops/config/enable-basket-shadow.ts` installer appends exactly one plan, requires paper mode and the reviewed sizing/reader settings, refuses an edited existing plan, supports a write-free dry run, backs up before atomic replacement, and is idempotent. Stop the service before applying it. Research capacity increases from 36 to 37 to preserve all existing experiments. Account capacity, scanner activation, risk settings and evidence eligibility do not change; this experiment cannot supply promotion evidence.
 
 Validation distinguishes completed scans, qualifying signals, first fills, add-ons and exits. A running scan or synthetic mechanics test cannot establish that market entries or exits occurred. After activation, inspect the exact cohort's durable events, leg ledger, fee budgets and causal exit reports; stages with no real market event remain unverified. Never fabricate downtime fills or relax conditions to produce a result.
 
@@ -7545,7 +7545,7 @@ MarkitTick's 139 publications are inventoried: 114 public sources receive target
 
 Three source-pinned JSON readers pass causal prefix and isolated shadow mechanics checks: MESA Adaptive Cycle Engine (2R target), Squeeze Bollinger Bands Tracker (band-derived target), and GARCH Volumetric Cloud (1.5R). GARCH here models volume-return variability, not price volatility. Readers accept only valid native bracket entry payloads, do not backdate fills to payload reference prices, and ignore chart/static duplicates. Their profiles preserve source SL/TP and have no forced 6R target or inherited trail. Changed source bytes fail closed. Readiness names the adapter and states the missing prospective profit/evidence stage. No current scanner reading or evidence identity changes.
 
-A 1,018-trade recorded-path sensitivity study tested six smaller fixed targets with full/half exits, next-observation fills, adverse exit stress and full gross commissions. Selection used earlier entries only. The one positive earlier selection lost more on later dates; no universal TP replacement is activated. Smaller-risk reweighting reduces later losses but does not prove a profitable capital allocator. A 79-market basket study, followed by minute replay on eight candidates, identifies LIT, SOLV and PENDLE for prospective evaluation, not paper promotion. Modeled paths and current depth are not historical executable fills. See [the research report](research/capital-targets-universe-2026-11-14.html).
+A 1,018-trade recorded-path sensitivity study tested six smaller fixed targets with full/half exits, next-observation fills, adverse exit stress and full gross commissions. Selection used earlier entries only. The one positive earlier selection lost more on later dates; no universal TP replacement is activated. Smaller-risk reweighting reduces later losses but does not prove a profitable capital allocator. A 79-market basket study, followed by minute replay on eight candidates, identifies LIT, SOLV and PENDLE for prospective evaluation, not paper promotion. Modeled paths and current depth are not historical executable fills. See [the research report](../research/studies/capital-targets-universe-2026-11-14.html).
 
 The new home workspace combines a searchable all-market watchlist, price candles, actual held entry/SL/allocated TP levels, one account capital strip, scalp/swing display filters, current execution policy and signal-to-execution receipts. These filters allocate no quotas. Operations remains available at `/overview`; existing authentication, risk controls and research pages remain available. Unknown source-review facts are represented as unknown, not fabricated safe defaults or line numbers.
 
@@ -7561,7 +7561,7 @@ Research capacity increases from 37 to 73 to hold 36 comparison arms, requiring 
 
 Both full cohorts and shared-signal closed comparisons are reported; unfilled, unfinished and different-admission cases remain visible. Native holding time changes later entry availability, so a favorable matched subset alone is insufficient. Experimental plans remain excluded from copying, promotion and sizing evidence. A chosen policy must subsequently collect ordinary prospective shadow evidence under the unchanged shared evidence rules before paper admission. No new scanner is enabled for the account by this rollout.
 
-Validation covers paired policy isolation, invalid mixed comparisons, equal causal entry fills and fees, distinct exit behavior, durable restart policies, experimental evidence exclusion, source deduplication, configuration preservation and bounded/idempotent activation. See [the dated study](research/markittick-shadow-2026-11-14.html).
+Validation covers paired policy isolation, invalid mixed comparisons, equal causal entry fills and fees, distinct exit behavior, durable restart policies, experimental evidence exclusion, source deduplication, configuration preservation and bounded/idempotent activation. See [the dated study](../research/studies/markittick-shadow-2026-11-14.html).
 
 ## 259. Reproducible execution evidence before contract-driven rollout (14 November 2026)
 
@@ -7614,7 +7614,7 @@ Held snapshots and ordinary scanner identities remain unchanged. No changes to
 account reading, sizing, margin, fee gate, risk caps, or promotion/copy evidence.
 The retained candle mechanics comparison shows 15 completed trades in each arm,
 not a demonstrated profit or fill-count uplift; forward shadow evidence is required.
-See [the scoped validation](research/native-reentry-corrections-2026-11-14.md).
+See [the scoped validation](../research/studies/native-reentry-corrections-2026-11-14.md).
 
 
 ## 261. Review forward evidence independently of screening (14 November 2026)
@@ -7740,7 +7740,7 @@ no new endpoint, and no control that arms live.
 - Navigation regroups as Work, Markets, Lab and Control. Every earlier page stays reachable.
 - **Not built, on purpose:** an arm-live control (production stays double-locked in server configuration); a
   run-with-own-exits backtest, stress test and walk-forward folds (planned; the research is in
-  `docs/research/script-perspective-2026-11-14/`); the ML advisor modes beyond Off (the 0.55, 0.58 and 0.62 AUC
+  `research/studies/script-perspective-2026-11-14/`); the ML advisor modes beyond Off (the 0.55, 0.58 and 0.62 AUC
   thresholds are a proposed rule, labelled as such, until the model beats taking every signal on unseen weeks).
 
 - **Release corrections (15 November).** Book selection follows route changes and browser history through `bookScope`, while existing catalogue and journal filters keep their meanings. Journal tabs and the global selector agree. Runtime status and book navigation have regression coverage. No server, execution, risk, capital or evidence configuration changed.
@@ -7896,7 +7896,7 @@ compatibility breakdown directly on Live control, using the same renderer as
 Incubator. Missing coverage is unavailable, not zero or a pass. Keep independent
 snapshot refresh visible. This changes presentation only: 200 qualifying closes,
 net expectancy, live locks, risk limits and evidence selection are unchanged.
-See research/readiness-count-2026-11-15.md for the measured reconciliation and
+See research/notes/readiness-count-2026-11-15.md for the measured reconciliation and
 forward collection plan. Desktop/phone rendered tests verify the 28/1,095
 reconciliation and preserve the failed 200-trade requirement.
 
@@ -7913,7 +7913,7 @@ refresh timestamp, reconcile independently every ten seconds, and show loading o
 unverified cached state explicitly. Show absolute fill times as well as age, with
 one shared positions status on Home, Workspace and Trades. These are UI changes;
 fill models, open positions, evidence identities and risk settings do not change.
-See research/paper-position-provenance-2026-11-16.md for the timestamps and tests.
+See research/notes/paper-position-provenance-2026-11-16.md for the timestamps and tests.
 
 ## 281. Copied scanners need versioned title contracts too (16 November 2026)
 
@@ -7932,7 +7932,7 @@ The ARIA candidate reduces loss on four paper trades but lacks independent evide
 Donchian INIT worsens, Trend Impulse INIT has no demonstrated paper improvement,
 and PARTI lacks usable coverage. Ship no active invalidation rule from this study.
 The evaluator is research-only and cannot enroll evidence or change execution.
-See research/copied-reader-invalidation-2026-11-16.md for coverage and validation.
+See research/notes/copied-reader-invalidation-2026-11-16.md for coverage and validation.
 
 ## 282. Test ARIA invalidation prospectively without changing paper exits (16 November 2026)
 
@@ -7948,7 +7948,7 @@ Keep ARIA, INIT and PARTI public streams observed between entries and retain a
 separate bounded replay archive with five-second samples and entry context. Capture
 failures remain visible; missing data never becomes a candle fill or a reconstructed
 trade. No paper exit, capital/risk setting or evidence threshold changes. See
-research/aria-shadow-invalidation-2026-11-16.md for the frozen experiment and evaluation.
+research/notes/aria-shadow-invalidation-2026-11-16.md for the frozen experiment and evaluation.
 
 ## 283. Classify every market by asset class, and report, filter and browse by it (16 November 2026)
 
@@ -8005,7 +8005,7 @@ log: `at - (bar_time + timeframe)` already says how late a run was.
 
 ## 286. Own exits: grade a script by its own ledger, test it in shadow (14 November 2026)
 
-**Why.** The script-perspective study (`docs/research/script-perspective-2026-11-14/`) ran 513 `strategy()` scripts as their
+**Why.** The script-perspective study (`research/studies/script-perspective-2026-11-14/`) ran 513 `strategy()` scripts as their
 authors wrote them and charged Delta's costs: the library as a whole has no edge, trades held under a day lose in every slice,
 and all the profit is in multi-day holds. Ten scripts held up (stop-and-reverse or ride-the-trend, positive on both sides, in
 nearly every market and timeframe, with a one-bar delay). The bot's recipe (1.5 ATR stop, trail arming at +0.5R, floor, 3% cap)
@@ -8075,7 +8075,7 @@ The frequency estimate uses the full screen trade count over its full duration. 
 metal by Delta; authoritative non-meme tags override name fallbacks. Explicit non-crypto research configuration is honoured,
 while the VM remains crypto-only. The Pair Agents view explains classes and research selection.
 
-See `docs/research/asset-class-allocation-2026-11-16/` for the measured funnel and 54 public depth requests: 50/53 readable
+See `research/studies/asset-class-allocation-2026-11-16/` for the measured funnel and 54 public depth requests: 50/53 readable
 samples passed at $250 and $750, 46/53 at $1,500. Actual entry checks still refuse stale, insufficient or costly books.
 
 ## 288. Accepted paper orders survive temporary depth gaps (16 November 2026)
@@ -8091,7 +8091,7 @@ do not replay the failed print or candle range. Persist that observation boundar
 malformed-book and risk refusals remain terminal. Exchange executors do not use this paper-only recovery.
 
 No capital, risk, evidence, scanner-reading, fee or admission threshold changes. A wait creates no fill, fee or promotion evidence.
-The audit is in `docs/research/paper-copy-fills-2026-11-16/`. Regression tests cover the cancelled-order defect, causal recovery,
+The audit is in `research/studies/paper-copy-fills-2026-11-16/`. Regression tests cover the cancelled-order defect, causal recovery,
 expiry, restart, unchanged economics/policy, pilot disablement and executor isolation. No profit uplift is claimed from a data-gap fix.
 
 ## 293. Validated REST depth supplies a paper quote when the stream is quiet (16 November 2026)
@@ -8102,7 +8102,7 @@ exchange and receipt timestamps. Healthy L1 quotes retain priority. Invalid, cro
 cannot supply the fallback; the actual-quantity depth, cost, fee, risk and evidence checks remain unchanged. No extra fetch,
 backdated order or fill is introduced. A newly visible quote is not permission to bypass a cost refusal.
 
-The 57-cell funnel and limits of the improvement are recorded in `docs/research/paper-copy-funnel-2026-11-16/`. The old
+The 57-cell funnel and limits of the improvement are recorded in `research/studies/paper-copy-funnel-2026-11-16/`. The old
 ten-cell fill count mostly predates the turnover correction; two further cells subsequently filled. No profitability gain
 is claimed. Asset-class UI columns also now fit full monetary values, with stacked phone rows instead of clipped amounts.
 
@@ -8113,7 +8113,7 @@ scanners to assign paper pairs. Display exact historical reasons and their times
 read-only through the existing shared evidence policy. Tracked observations remain ineligible; duplicate scanner imports
 retain separate IDs and histories. Native-stop refusals are labelled as policy refusals, not stopped trades. Failed
 eligibility reads remain unverified. This is a diagnostic correction, with no admission, risk, margin or execution changes.
-The dated audit is `docs/research/scanner-attention-2026-11-16.md`.
+The dated audit is `research/studies/scanner-attention-2026-11-16.md`.
 
 ## 295. Paper decisions precede shadow-only positions in the mirror queue (17 November 2026)
 
@@ -8129,7 +8129,7 @@ entry validation, evidence policies, capital and risk settings are unchanged. Ra
 This addresses avoidable paper waiting, not the whole research-capacity problem: 748 ordinary research scans expired
 at that close. More generated signals also did not mean more affordable entries: the audited rolling 24 hours had
 38 depth-cost refusals versus 10 previously. No fee/chop/burst gate is relaxed and no profit uplift is claimed.
-The audit and validation are in `docs/research/signal-throughput-2026-11-17.json`.
+The audit and validation are in `research/studies/signal-throughput-2026-11-17.json`.
 
 ## 296. Release research compute permits before asynchronous admission (17 November 2026)
 
@@ -8142,7 +8142,7 @@ runs also release their permit. Diagnostics distinguish computing from settling.
 Paper/mirror priority, reserved workers, memory checks, per-cell exclusivity, fairness and the original signal deadline
 are unchanged, as are all capital, risk, evidence and entry/exit policies. Synthetic load validation removes I/O-caused
 expiry without delaying injected paper jobs; CPU-bound waves still need live measurement. See
-`docs/research/research-capacity-and-peaks-2026-11-17.md` for the validation and separate peak-to-exit audit.
+`research/studies/research-capacity-and-peaks-2026-11-17.md` for the validation and separate peak-to-exit audit.
 
 ## 298. Read-only open-position cost and protection visibility (17 November 2026)
 
@@ -8231,7 +8231,7 @@ Both arms retain the hard risk stop. This deliberately differs from Bar Size Bal
 
 MarkitTick joins the full weekly source scan. A separate low-priority daily metadata check covers all seven authors; it never downloads protected source, installs a scanner or changes configuration. Failed/incomplete catalogues are reported explicitly and cannot erase the previous observed metadata. Weekly source verification remains authoritative.
 
-Validation: all three sources preserve author alerts/shapes and closed-bar prefix parity on the saved ETH fixture. Nine recent 1,000-bar Delta India runs produced entries (see `docs/research/upstream-validation-20261120/runtime.json`). These are mechanics/feasibility checks, not profitability evidence. Paired execution tests cover delayed fills, fees, frozen restart policies, hard risk ceilings, separate exits and exclusion from promotion. Paper admission awaits evidence under existing rules.
+Validation: all three sources preserve author alerts/shapes and closed-bar prefix parity on the saved ETH fixture. Nine recent 1,000-bar Delta India runs produced entries (see `research/studies/upstream-validation-20261120/runtime.json`). These are mechanics/feasibility checks, not profitability evidence. Paired execution tests cover delayed fills, fees, frozen restart policies, hard risk ceilings, separate exits and exclusion from promotion. Paper admission awaits evidence under existing rules.
 
 ## 302. Fresh paper exit books bypass slow research reads; retain the data needed to judge exits (20 November 2026)
 
@@ -8274,7 +8274,7 @@ Market fills require depth received after order arrival, with neither clock in t
 
 A causal reversal's accepted close is a pending operation, not a failed execution. Keep the replacement through partial settlement, hold the existing margin until closure, and reprice/recheck the replacement afterwards. Its original expiry remains binding; restart still drops unfilled market replacements while retaining protective exits. No new reversal or pyramiding policy is introduced.
 
-Runtime tape-maker fills are bounded by observed contracts, with durable duplicate-print consumption, per-fill fees, original first-fill time and an unfilled reservation. Partial exposure is protected immediately; stops, closures and expiry cancel only the remainder. The explicitly versioned SOL tick/depth model additionally requires a fresh post-arrival passive book and exact current depth. Its separate, non-promotable shadow reference is enabled beside the candle reference through `ops/enable-sol-maker-study.ts --tick-depth`; the research plan bound rises by one to 107. Both arms share the existing source run and unchanged exits. Account configuration, stop-risk cap, capital settings and evidence thresholds remain untouched. No blanket identity reset or historical-trade rewrite is performed.
+Runtime tape-maker fills are bounded by observed contracts, with durable duplicate-print consumption, per-fill fees, original first-fill time and an unfilled reservation. Partial exposure is protected immediately; stops, closures and expiry cancel only the remainder. The explicitly versioned SOL tick/depth model additionally requires a fresh post-arrival passive book and exact current depth. Its separate, non-promotable shadow reference is enabled beside the candle reference through `ops/config/enable-sol-maker-study.ts --tick-depth`; the research plan bound rises by one to 107. Both arms share the existing source run and unchanged exits. Account configuration, stop-risk cap, capital settings and evidence thresholds remain untouched. No blanket identity reset or historical-trade rewrite is performed.
 
 Seven baseline regression scenarios fail six times on deployed `7ef128e` and pass after correction; another test proves ordinary-shadow depth parity. Tests also cover partial quantities, fees/funding, crash rollback, restart, original expiry, adverse first fills, risk vetoes and immutable comparison identity. Replay of 472,017 recorded events has eight matched closed trades: current and candidate both net -$25.635863 with four stops. Five candidates fill in multiple reports. Four cases lack comparable coverage; the depth stream is an explicitly labelled advisory proxy, queue position is unknown, and originally unfilled opportunities are not reconstructed. This is a correctness regression check, not profit proof. Half-stop stays advisory; the new maker model stays in isolated shadow.
 
@@ -8331,7 +8331,7 @@ A maker-fill comparison must contain exactly one current-model control and one t
 
 The activation script dry-runs, rejects edited plans, preserves all non-plan config bytes semantically, writes a private backup and replaces config atomically. Running it twice is a no-op. Held positions retain their frozen policies, and activation does not synthesize historical entries. Live tick/depth coverage and scan receipts must be checked after deployment; no profit improvement is claimed from activation.
 
-The accompanying journal audit reconciles 1,504 current-plus-archived closed paper trades without an accounting mismatch. Current-period net is +$116.25; adding 80 archived trades changes the historical aggregate to −$18.27 at the audit cutoff. The date option now says All dates, the history selector and selected scope are visible, and entries identify their recorded fill model. The retained peak field mixes price-only trail peaks and marked P&L, so it is labeled recorded peak R with an explicit warning against treating its ratio to net R as profit retention. Historical rows and account equity are unchanged. See docs/research/paper-journal-audit-2026-11-21.md.
+The accompanying journal audit reconciles 1,504 current-plus-archived closed paper trades without an accounting mismatch. Current-period net is +$116.25; adding 80 archived trades changes the historical aggregate to −$18.27 at the audit cutoff. The date option now says All dates, the history selector and selected scope are visible, and entries identify their recorded fill model. The retained peak field mixes price-only trail peaks and marked P&L, so it is labeled recorded peak R with an explicit warning against treating its ratio to net R as profit retention. Historical rows and account equity are unchanged. See research/studies/paper-journal-audit-2026-11-21.md.
 
 Pre-deploy coverage verification found that MUSD had no research depth samples in the preceding day. Depth-pool, replay-archive and order-flow-query validators wrongly required at least two characters before USD. They now accept a one-character base (MUSD and SUSD), while preserving uppercase alphanumeric, quote-suffix and length validation. This restores prospective research capture; it does not reconstruct missing history, relax book freshness/checksum validation or alter account fill policy.
 
@@ -8405,7 +8405,7 @@ A missing seed print can be replaced only by a verified complete symbol window w
 
 Existing no-funding version-2 receipt identities remain stable. Funding receipts additionally bind settlement provenance. Every candidate must reproduce the original ledger under 211 and exactly the same trigger, arrival, quantity, depth fill, fee and net outcome under 212, including all possible entry-millisecond boundaries. Copying/promotion and the 200-trade requirement remain unchanged.
 
-At the frozen audit snapshot all 130 prior matches survive and 56 additional trades match, taking readiness from 131 to 187. The additional 36 winners and 20 losers net −$92.26. This restores evidence, not profit. Twenty replayed trades have genuinely changed exits and remain excluded. Unknown/adopted policies, old 210 execution, different sizing/reading and incomplete capture remain excluded. See docs/research/readiness-history-review-2026-11-22.md.
+At the frozen audit snapshot all 130 prior matches survive and 56 additional trades match, taking readiness from 131 to 187. The additional 36 winners and 20 losers net −$92.26. This restores evidence, not profit. Twenty replayed trades have genuinely changed exits and remain excluded. Unknown/adopted policies, old 210 execution, different sizing/reading and incomplete capture remain excluded. See research/studies/readiness-history-review-2026-11-22.md.
 
 ## 321. Import readiness receipts only while the service is stopped (22 November 2026)
 
@@ -8416,7 +8416,7 @@ Both the legacy replay --record option and the new precomputed-report importer n
 ## 322. A "Moving now" strip on Home shows 5-minute, 15-minute and 1-hour moves (16 November 2026)
 
 Delta's tickers carry only a 24-hour change, so a pump ten minutes old looked like any other busy market. The spike study
-(`docs/research/spike-catcher-2026-11-16/`) found about 93 moves of 5 sigma and 1.2% a day across 81 markets, and the bot held
+(`research/studies/spike-catcher-2026-11-16/`) found about 93 moves of 5 sigma and 1.2% a day across 81 markets, and the bot held
 a position in 9% of the biggest ones: the first step toward seeing them is seeing them. The server keeps a ring of mark prices
 per market (filled once a minute by the existing market-list fetch, 65 minutes deep) and `GET /api/markets/movers` reads the
 change over each window from it. A figure is reported only when the ring reaches back that far, and a market that stopped
@@ -8480,10 +8480,10 @@ next week, so the expected gain from putting a better-looking list in the accoun
 way to find out, provided the list is fixed beforehand and scored against the rest of the account. Two things were also missing from the product:
 a tracked cell could never be judged (the gate never sees it) and there was no way to allocate a set of cells at once and undo it.
 
-`ops/enable-fleet-b.ts` allocates the cells in `docs/research/fleet-b-2026-11-21/cells.json` (12 shadow cells chosen by fixed rules and
+`ops/config/enable-fleet-b.ts` allocates the cells in `research/studies/fleet-b-2026-11-21/cells.json` (12 shadow cells chosen by fixed rules and
 shrunk toward zero) as explicit operator allocations, the same change the Scanners page and promotion make; `--release` undoes exactly that.
-`ops/start-judging-tracked.ts` moves chosen `tracked` cells to `shadow` (default: Nexus Fusion Engine ML on BTCUSD 15m), so their trades count
-as evidence from the move on; the incubator's event log records it with the actor `operator`. `ops/score-fleet-b.ts` compares the list with
+`ops/config/start-judging-tracked.ts` moves chosen `tracked` cells to `shadow` (default: Nexus Fusion Engine ML on BTCUSD 15m), so their trades count
+as evidence from the move on; the incubator's event log records it with the actor `operator`. `ops/research/score-fleet-b.ts` compares the list with
 the rest of the account on excess R with a day-clustered interval and gives no verdict before 14 days and 60 fleet trades.
 
 Run by hand with the service stopped, dry-run by default, paper mode only, a config backup before any write, any refused cell stops the whole
@@ -8592,7 +8592,7 @@ Also avoid building SSE statistics, health snapshots and position views when nob
 
 ## 337 — Activate two matched setup-lifecycle shadow comparisons (2026-11-23)
 
-The operator requested deployment of phase 1 and matched prospective shadow comparisons. `ops/enable-setup-comparisons.ts` prepares independent current/candidate pairs for Strat Trap ETH 15m and Liquidity Trail ATR maker SOL 1h, using the existing reviewed reading templates. The SOL 1h order inherits the current resting-order policy; neither its order duration nor its price is relaxed. Each candidate differs only in `confirmed-exit-v1`. Both arms pay the same full fees and retain the same margin, stop ceiling, exits, source reading and reference purse. These plans cannot auto-promote.
+The operator requested deployment of phase 1 and matched prospective shadow comparisons. `ops/config/enable-setup-comparisons.ts` prepares independent current/candidate pairs for Strat Trap ETH 15m and Liquidity Trail ATR maker SOL 1h, using the existing reviewed reading templates. The SOL 1h order inherits the current resting-order policy; neither its order duration nor its price is relaxed. Each candidate differs only in `confirmed-exit-v1`. Both arms pay the same full fees and retain the same margin, stop ceiling, exits, source reading and reference purse. These plans cannot auto-promote.
 
 Keep the 135-plan runtime capacity unchanged by retiring both flat GARCH ETH 15m arms and the idle BTC trend-continuation 1h plan, and rotating the flat Strat Trap ETH template into its behavior-identical matched control. The LINK maker experiment opened during preflight and is retained. Activation always refuses open/partial/pending retirement exposure. Recent signal evidence is permitted only for a template reproduced without any behavior change in the new control; the other retired plans require 72 hours without signals. Historical cohorts, fills and research evidence remain in the database. All other configured plans remain unchanged. The migration validates both arms, rejects configuration drift or an edited installation, writes a private atomic backup, and requires the service stopped before applying. Dry-run does not write configuration. No paper, risk, evidence, ML, fee, scanner allocation or live-execution setting is changed.
 
@@ -8662,7 +8662,7 @@ start) is charged as before.
 
 ## 338. Scalp and swing cells from the style study; a reading per timeframe (28 November 2026)
 
-**Why.** The style study (`data/reports/style-study-20261128.json`: 14 scanners × 21 markets × 5m/15m on 60 days of the
+**Why.** The style study (`research/reports/style-study-20261128.json`: 14 scanners × 21 markets × 5m/15m on 60 days of the
 candle archive, 1h on ~167 days, 4h on ~500 days, spread paid, follow/fade × gate on/off, and every entry one bar late)
 found the 5m ranking stable across time (PBO 1%), 15m and 1h weak (31%, 26%) and 4h noise (74%). On 5m the edge is
 mostly in fading the scripts' own breakout signals, held 15–55 minutes; on 1h two scanners hold under the EMA200 gate,
@@ -8749,7 +8749,7 @@ Considered and left: the 1.5 s close grace for markets without a next-bar print.
 
 ## 343. Library re-screen on the candle archive: nothing added (28 November 2026)
 
-**Why.** 436 scanners × 10 markets × 60 days of 5m bars (`data/reports/p2-5m-60d.jsonl`), each with and without the
+**Why.** 436 scanners × 10 markets × 60 days of 5m bars (`research/reports/p2-5m-60d.jsonl`), each with and without the
 trend gate, followed and faded, spread and the stop charge paid: 1,691 candidates, 1,611 with 20+ trades.
 
 **Result.** PBO 64% over 252 splits of 10 time blocks: the in-sample ranking does not carry into the held-out blocks.
@@ -8765,7 +8765,7 @@ backtests that kept the live cells (decision 340) applied the same 16×, so the 
 question was whether a looser rule earns more.
 
 **Test.** The live cells over the same windows at 16× (current), 12× and 8×, spread and the stop charge paid
-(`data/reports/cost-*.jsonl`, trade totals in R):
+(`research/reports/cost-*.jsonl`, trade totals in R):
 
 | cell | 16× n / R per trade / total | 12× | 8× |
 |---|---|---|---|
@@ -8793,7 +8793,7 @@ Expected from the backtest: about +53R over the same window (242 → ~295R: +38 
 **Why.** Live, 18 trades took TP1 and then came back to break-even for about +0.46R, many after peaking at 1.5–2R;
 the exit (TP at 1/2/3R, 40/30/30, break-even after TP1) was tuned on an earlier fleet.
 
-**Test.** `POLICY_SET=exits` in the paper screen: the 7 live cells (`data/reports/exits-*.jsonl`) with the configured
+**Test.** `POLICY_SET=exits` in the paper screen: the 7 live cells (`research/reports/exits-*.jsonl`) with the configured
 exit and seven variants on the same signals. Summed per cell:
 
 | variant | trades | total R | holdout R | R/trade |
@@ -8821,12 +8821,12 @@ study stays in the screen for the next re-check.
 gate (69 Trend Pulse signals). The cost rule was settled by decision 344; this checks the two other ways to more
 entries: a cheaper entry, and the gate.
 
-**Maker entries.** The unrecorded run of 27 November (`data/reports/maker-5m.jsonl`: resting limits 0/0.1/0.25 ATR
+**Maker entries.** The unrecorded run of 27 November (`research/reports/maker-5m.jsonl`: resting limits 0/0.1/0.25 ATR
 back, 2 bars to fill) admits more trades and loses on every cell it tested: Trend Pulse 29R → 1–10R, RSI Ladder
 14R → −9 to −20R, BOS 5m 27R → 4–8R, the holdout negative in every variant. Fills come mostly from price going against
 the trade. Entries stay at market.
 
-**Trend gate.** `POLICY_SET=trend` on the 7 live cells (`data/reports/trend-*.jsonl`):
+**Trend gate.** `POLICY_SET=trend` on the 7 live cells (`research/reports/trend-*.jsonl`):
 
 | cell | as configured | gate off | gate on every tf | EMA100 | EMA50 |
 |---|---|---|---|---|---|
@@ -8863,7 +8863,7 @@ is unchanged. Config backup `data/config.json.before-tpgate`.
 7. Housekeeping: the account replay and spread helper live in a temp folder, not the repo; snapshots are nightly but
    on the database's own disk; 48 tests fail on this machine before any change (child-process and temp-file tests).
 
-**What.** Baselines reset from `data/reports/trend-*.jsonl` (the current rules: decisions 339, 344, 346), each cell's
+**What.** Baselines reset from `research/reports/trend-*.jsonl` (the current rules: decisions 339, 344, 346), each cell's
 `since` unchanged so no live trade is dropped. Nothing else changes.
 
 ## 348. The account replay and the spread helper move into the repo (29 November 2026)
@@ -8896,7 +8896,7 @@ its own before either rule moves.
 stop cooldown (a market waits an hour after a stop) refuse 589 of 1,620 candidate trades, the position caps 51. Both
 came from the 28 September study of live stop-outs; neither had been measured on this fleet.
 
-**Method.** `cli/accountReplay.ts` on the 7 live cells (`data/reports/trend-*.jsonl`, Trend Pulse ungated): each
+**Method.** `cli/accountReplay.ts` on the 7 live cells (`research/reports/trend-*.jsonl`, Trend Pulse ungated): each
 variant against the account as configured, by thirds of the window, day by day (paired t over the days either
 traded), and the refused trades at their own backtest R.
 
@@ -8942,7 +8942,7 @@ bars in the period are skipped. Archived: 5m back to 2 February 2026 for 16 mark
 PIEVERSE 22 April, AKE 22 July, BTW from 1 October only.
 
 **Test.** Four 60-day windows before the screened period, `POLICY_SET=live`, today's config (cost rule 16×/12×, stop
-charge, spreads, trend gate, inverted readings as live), `data/reports/oos-w*-*.jsonl`. R per trade (trades):
+charge, spreads, trend gate, inverted readings as live), `research/reports/oos-w*-*.jsonl`. R per trade (trades):
 
 | cell | 30 Sep–29 Nov (chosen on) | w1 30 Jul–28 Sep | w2 31 May–30 Jul | w3 1 Apr–31 May | w4 2 Feb–1 Apr | all four |
 |---|---|---|---|---|---|---|
@@ -8975,7 +8975,7 @@ holds on archive windows it was not chosen on.
 
 ## 351. Library screen on 1h: nothing added (29 November 2026)
 
-**Test.** 436 scanners × 10 markets × 4,000 1h bars (`data/reports/p3-1h.jsonl`), followed and faded, trend gate on and
+**Test.** 436 scanners × 10 markets × 4,000 1h bars (`research/reports/p3-1h.jsonl`), followed and faded, trend gate on and
 off, spread and the stop charge paid: 1,710 candidates, 1,680 with 20+ trades.
 
 **Result.** PBO 51% over 252 splits of 10 time blocks: an in-sample winner is as likely as not to land in the bottom
@@ -9023,7 +9023,7 @@ left out), 5m, spread and the stop charge paid, the account's own entry and exit
 three windows by luck, so passing selection is not a result; the two untouched windows are the test, and they are
 asked about a handful of candidates, not 1,706.
 
-**Result (30 November).** `data/reports/sel-w{1,2,3,4}-5m.jsonl`; every stage ran in full (2,079, 855, 100 and 90
+**Result (30 November).** `research/reports/sel-w{1,2,3,4}-5m.jsonl`; every stage ran in full (2,079, 855, 100 and 90
 cells; AKE, listed 22 July, is in w0 and w1 only).
 
 - *Selection.* w0: 354 of 1,706 candidates positive on 30+ trades. w2: 124 of those 354. w4: 12 of those 124, from 10
@@ -9205,9 +9205,9 @@ it does not, pausing it too is put to the operator; nothing is switched off by t
 
 **Check first.** The same run on the period it was chosen on (bars before 28 November 2026 16:00, 2,999 from 16 July
 2025) reproduces its record: 272 trades, +0.161R a trade, PSR 98%, six of seven markets up (decision 344: 270 trades,
-+0.159R). `data/reports/repro-bos-4h.jsonl`.
++0.159R). `research/reports/repro-bos-4h.jsonl`.
 
-**Result.** `data/reports/oos-pre-bos-4h.jsonl`: BTC 3,392 bars from 29 December 2023, the others 2,720–3,159 from
+**Result.** `research/reports/oos-pre-bos-4h.jsonl`: BTC 3,392 bars from 29 December 2023, the others 2,720–3,159 from
 February–April 2024, all to 16 July 2025 16:00.
 
 | market | trades | R a trade | without the gate |
@@ -9283,7 +9283,7 @@ on BTC, ETH, SOL, XRP, DOGE, ADA and BNB at 15m, 1h and 4h.
 
 **Result.** 34 of the 36 ran: Wyckoff Range Engine stays quarantined for memory, and ICT Structure Engine has no source
 in the repo yet (fetching it from TradingView needs the operator's approval in this session). Reports:
-`data/reports/willy-select-{4h,1h,15m}.jsonl` and `willy-confirm-{4h,1h}.jsonl`.
+`research/reports/willy-select-{4h,1h,15m}.jsonl` and `willy-confirm-{4h,1h}.jsonl`.
 
 *Select* (newest 3,000 candles: 4h from 30 July 2025, 1h from 9 August 2026, 15m from 11 November 2026, all to
 12 December 2026). Pooled over the 34 scripts: 4h +50.7R on 6,809 trades, 1h −13.2R on 3,756, 15m −100.1R on 1,290.
@@ -9333,7 +9333,7 @@ but its Pine source was never imported, so the registry had no such scanner.
 **Result under decision 363's rule.** It runs on all 21 cells (seven markets × 15m, 1h, 4h) with no error, about 13 s
 a cell. It is very selective, 1–10 entries a cell, and its stops are tight (about 0.3% on ETH 15m), so the account's
 cost rule and trend gate refuse nearly all of them: 7 trades in all (−2.2R, at 4h). It is not selected.
-Reports: `data/reports/willy-ict-select-{4h,1h,15m}.jsonl`. Nothing is enabled.
+Reports: `research/reports/willy-ict-select-{4h,1h,15m}.jsonl`. Nothing is enabled.
 
 ## 365. Pulse Trend Radar and StealthTrail ML Pro on paper at 4h; every other timeframe watched (12 December 2026)
 
@@ -9357,7 +9357,7 @@ checked first, and for every timeframe to be watched.
 - One Pulse trade entered and reached 3R in the same 4h bar (19 August 2026, 20:00). The bar is real: low 2,101 against
   a stop of 2,056, high 2,336 against a target of 2,238.
 
-**What.** `ops/enable-willy-trend-4h.ts`, run on the bot's machine with the bot stopped (dry run by default, `--apply`
+**What.** `ops/config/enable-willy-trend-4h.ts`, run on the bot's machine with the bot stopped (dry run by default, `--apply`
 to write; it backs up `config.json`, refuses anything but paper execution and is idempotent):
 - Account: both scanners enabled with reader 4 on BTC, ETH, SOL, XRP, DOGE, ADA and BNB at 4h only (`pairs`). Every
   other field of their entries is kept, and nothing else in the config changes.
@@ -9370,7 +9370,7 @@ The logic check used the copy of the config in the research container. The bot's
 its machine; the dry run there shows the exact entries that change.
 
 **All-timeframe check, the same day.** Both scanners on the seven markets at 5m, 15m, 1h and 4h, on Delta's newest
-3,000 candles each (`data/reports/willy-trend-alltf-sweep.jsonl`): no script error (longest run 4.4 s, StealthTrail),
+3,000 candles each (`research/reports/willy-trend-alltf-sweep.jsonl`): no script error (longest run 4.4 s, StealthTrail),
 no gap or duplicate in the candles, 672 of 672 prefix cuts agree (no lookahead on any timeframe), no trade lost more
 than its stop, and the four same-bar entry-and-exit trades sit on bars that really reached the target.
 - On 5m almost every signal is refused by the cost rule (Pulse 366 of 415, StealthTrail 597 of 712: the stops are
@@ -9408,7 +9408,7 @@ Changes, dashboard only; the scanner engine still decides every signal:
 
 **The 5m fleet on other timeframes.** The four scanners the account runs on 5m (ATR Trailing Stop with EMA Trend
 Filter, Breakout Retest Signals, RSI Volume Ladder, Trend Pulse), on their 21 markets, the account's live rules
-(`POLICY_SET=live`), Delta's newest 3,000 candles at each timeframe (`data/reports/fleet5m-compare-{5m,15m,1h,4h}.jsonl`):
+(`POLICY_SET=live`), Delta's newest 3,000 candles at each timeframe (`research/reports/fleet5m-compare-{5m,15m,1h,4h}.jsonl`):
 
 | tf | trades | total R | cells positive | decision 363 pass |
 |---|---|---|---|---|
@@ -9422,7 +9422,7 @@ improvement; they stay on 5m as they are. (The windows differ in length, so the 
 added.)
 
 **All Willy scanners on paper.** The operator asked for every Willy scanner in action on the paper account, not in the
-shadow book ("no paper shadow all goes to paper"). `ops/enable-willy-all-paper.ts` puts decision 363's 36 trade-setup
+shadow book ("no paper shadow all goes to paper"). `ops/config/enable-willy-all-paper.ts` puts decision 363's 36 trade-setup
 and signal-only scripts, less Wyckoff Range Engine (quarantined for memory), on the seven markets at 4h with reader 4:
 35 scanners, 245 cells, 33 of them newly enabled. The other Willy publications draw dashboards, profiles or calculators
 and raise no trade signal. Paper only, backed up, idempotent; nothing else in the config changes. Test:
@@ -9436,3 +9436,19 @@ still apply, so the 35 compete for the same slots as the proven pair; first sign
 fleet was above `incubator.promote.maxFleet`, even one that removed cells. A config written by an ops script (133 cells
 against a cap of 20 here) could then not turn a scanner off from the dashboard. Only a save that adds cells beyond the
 cap is refused now. Test: decision 79's test in `server/src/incubator/incubator.test.ts`.
+
+## 368. One repository, one branch, one layout (14 December 2026)
+
+The work moved to its own repository, `SCALPER_PRO_VNEdge`, with the `Local-PC` history as `main`. The old repository
+had two unrelated lines (`main` and `Local-PC`), and a Windows bot that ran one with a config written by the other
+refused to start: the `main` line accepts reader 4 on three scanners only. From here there is one line, `main`, and
+the bot deploys it with `ops/deploy/deploy-local.ps1`.
+
+**Layout.** `ops/` is split by purpose: `deploy/` (Windows wrapper and deploy, launchd, systemd, pm2, nginx), `config/`
+(one-off config changes), `research/` (studies, validations, replays), `checks/` (CI checks) and `tools/`. Research
+material that lived in `_research/`, `research/`, `docs/research/` and the tracked parts of `data/` is now under
+`research/` (`notes/`, `studies/`, `reports/`, `sweeps/`, `imports/`, `corrections/`). `data/` is runtime only and
+fully ignored. Paths in code, tests, CI and docs follow the moves; doc links that pointed at a Mac checkout are now
+relative. `run-server.ps1` moved from `data/` to `ops/deploy/` and finds the checkout from its own location; the deploy
+script points the "VNEdge Server" task at it. The revision-pinned source path recorded in author reviews is kept as
+written, since it names the file at that revision.

@@ -216,15 +216,15 @@ repository; keep them out of the environment.
 one start per 10 s), sends SIGTERM for a graceful stop and waits 45 s before SIGKILL.
 
 ```bash
-ops/install-launchd.sh              # writes ~/Library/LaunchAgents/com.vnedge.server.plist and starts it
-ops/install-launchd.sh --status     # state / pid / last exit code
-ops/install-launchd.sh --restart    # e.g. after a pull
-ops/uninstall-launchd.sh            # stop and remove
-PORT=8790 TELEGRAM_BOT_TOKEN=… TELEGRAM_CHAT_ID=… ops/install-launchd.sh   # optional overrides baked into the plist (mode 600)
+ops/deploy/install-launchd.sh              # writes ~/Library/LaunchAgents/com.vnedge.server.plist and starts it
+ops/deploy/install-launchd.sh --status     # state / pid / last exit code
+ops/deploy/install-launchd.sh --restart    # e.g. after a pull
+ops/deploy/uninstall-launchd.sh            # stop and remove
+PORT=8790 TELEGRAM_BOT_TOKEN=… TELEGRAM_CHAT_ID=… ops/deploy/install-launchd.sh   # optional overrides baked into the plist (mode 600)
 tail -f data/logs/vnedge.log        # the app's own rotated log; launchd's stdout/stderr: data/logs/launchd.{out,err}.log
 ```
 
-**pm2 (any OS):** `npm i -g pm2 && pm2 start ops/pm2.config.cjs`, then `pm2 logs vnedge`,
+**pm2 (any OS):** `npm i -g pm2 && pm2 start ops/deploy/pm2.config.cjs`, then `pm2 logs vnedge`,
 `pm2 restart vnedge`, `pm2 stop vnedge`; `pm2 save && pm2 startup` to survive reboots.
 
 Both send SIGTERM; the server then stops timers, waits up to `ops.shutdownTimeoutMs` for in-flight
@@ -291,12 +291,25 @@ launchd/pm2 files.
 ## Repository layout
 
 ```
-server/      Node/TypeScript bot: feed, PineTS workers, scanners, paper engine, REST+SSE API
-dashboard/   Vite + React dashboard (Vela chart)
-scripts/     Pine sources (scripts/pine/*.pine), manifest.json, compat-report.json
-docs/        PROCESS.md (the scanner process, for the operator), API.md (contract), ARCHITECTURE.md, SCANNERS.md, ROADMAP.md
-ops/         launchd plist + install scripts, pm2 config
-data/        runtime: vnedge.db, config.json, logs/, backups/   (ignored by version control)
+server/            Node/TypeScript bot: feed, PineTS workers, scanners, paper engine, REST+SSE API
+dashboard/         Vite + React dashboard (Vela chart)
+shared/            code used by both server and dashboard (e.g. scanner allocation)
+scripts/           Pine sources (scripts/pine/*.pine), libraries, manifest.json, specs.json, author reviews
+ops/
+  deploy/          running the bot: Windows (deploy-local.ps1, run-server.ps1), launchd, systemd, pm2, nginx, VM deploy
+  config/          one-off config changes, each a dry run by default (enable-*, remove-*, fleet tools)
+  research/        studies, validations, replays and evidence export
+  checks/          repository checks run in CI (private data, author review records)
+  tools/           asset generators
+research/
+  notes/           short findings
+  studies/         dated study folders and write-ups, with their data
+  reports/         generated study output (jsonl/json)
+  sweeps/          large sweep logs
+  imports/         imported script lists
+  corrections/     recorded account corrections
+docs/              PROCESS.md, DECISIONS.md, API.md, ARCHITECTURE.md, SCANNERS.md, ROADMAP.md, rollout notes
+data/              runtime only: config.json, vnedge.db, logs/, backups/   (ignored by git, never committed)
 ```
 
 ## Licenses

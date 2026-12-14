@@ -1,6 +1,6 @@
 # Family lab — scripts as indicators, families as strategies — 27 September 2026
 
-`npm run familylab` (server/src/cli/familylab.ts). Results in `data/reports/familylab/`.
+`npm run familylab` (server/src/cli/familylab.ts). Results in `research/reports/familylab/`.
 
 ## The idea
 

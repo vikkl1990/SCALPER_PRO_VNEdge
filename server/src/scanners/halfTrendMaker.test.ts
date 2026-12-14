@@ -11,7 +11,7 @@ import {PinePool} from '../pine/pool.ts';
 import {applyPatches} from '../pine/patches.ts';
 import {strategyIdentity} from './identity.ts';
 import {MAKER_UNIVERSE_PLANS} from '../research/makerUniverseStudy.ts';
-import {fixBnbMakerReading,BNB_MAKER_READER} from '../../../ops/fix-bnb-maker-reading.ts';
+import {fixBnbMakerReading,BNB_MAKER_READER} from '../../../ops/config/fix-bnb-maker-reading.ts';
 
 test('Half-Trend maker excludes persistent trend badges, retains both reversal sides at creation time',()=>{
  const spec=loadSpecs()[BNB_MAKER_READER],T=1795262400000,H=14400000;

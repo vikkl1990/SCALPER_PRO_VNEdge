@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {DEFAULT_CONFIG} from '../src/config.ts';
-import {PEPE_EXIT_PLANS,enablePepeExitComparison} from '../../ops/enable-pepe-exit-comparison.ts';
+import {PEPE_EXIT_PLANS,enablePepeExitComparison} from '../../ops/config/enable-pepe-exit-comparison.ts';
 
 test('PEPE exit migration preserves account policy and other plans; backs up and is idempotent',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vnedge-pepe-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
